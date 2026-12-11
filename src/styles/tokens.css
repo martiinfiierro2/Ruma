@@ -1,0 +1,61 @@
+/*
+ * VALORES GENERALES
+ * Fuentes, paletas claro/oscuro, anchos, márgenes, radios y movimiento.
+ * Identidad provisional: se sustituirá al definir la marca de Ruma.
+ */
+
+:root {
+  /* Tipografía. Los tamaños específicos se eligen en cada página. */
+  --font-body: system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-heading: var(--font-body);
+  --text-base: 16px;
+
+  /* Movimiento compartido. */
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --t-hover: 160ms;
+
+  /* Anchos, márgenes y radios. */
+  --content-width: 1120px;
+  --page-gutter: clamp(20px,5vw,64px);
+  --radius: 12px;
+  --radius-small: 6px;
+
+  /* Paleta clara. */
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #23292a;
+  --muted: #5f6763;
+  --line: #d9d5cb;
+  --accent: #2f6f5e;
+  --on-accent: #ffffff;
+  --focus: #1f5fbf;
+
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-synthesis: none;
+}
+
+/* Solo las diferencias del modo oscuro. Sigue la preferencia del sistema hasta que haya selector. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181b1a;
+    --surface: #212624;
+    --ink: #eceeea;
+    --muted: #a6aea9;
+    --line: #353c39;
+    --accent: #7cc3ab;
+    --on-accent: #10201b;
+    --focus: #9cc2ff;
+    color-scheme: dark;
+  }
+}
+
+/* Móvil: estas medidas sustituyen a las generales hasta 760 px. */
+@media (max-width:760px) {
+  :root {
+    --page-gutter: 20px;
+  }
+}

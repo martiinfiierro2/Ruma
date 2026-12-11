@@ -1,0 +1,8 @@
+/* Entrada única de estilos. Guía: docs/CSS.md. */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components/header.css';
+@import './components/empty-state.css';
+@import './pages/home.css';
+@import './pages/area.css';

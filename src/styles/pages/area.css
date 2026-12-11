@@ -1,0 +1,50 @@
+/*
+ * ÁREAS
+ * Pantalla común de Tickets, Devoluciones, Regalos y Deseos.
+ * Los parámetros están al principio de .area.
+ */
+
+.area {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --area-width: 720px;
+  --area-title-size: clamp(26px,3.4vw,36px);
+  --area-lead-size: 17px;
+  --area-gap: 24px;
+  --area-catalog-title-size: 16px;
+  --area-chip-size: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--area-gap);
+  max-width: var(--area-width);
+}
+
+.area-title {
+  font-size: var(--area-title-size);
+}
+
+.area-lead {
+  margin-top: -12px;
+  color: var(--muted);
+  font-size: var(--area-lead-size);
+}
+
+.area-catalog-title {
+  margin-bottom: 8px;
+  font-size: var(--area-catalog-title-size);
+}
+
+.area-catalog-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.area-catalog-item {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--area-chip-size);
+}

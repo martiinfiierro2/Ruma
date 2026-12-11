@@ -1,0 +1,60 @@
+/*
+ * INICIO
+ * Bloques de pendientes: vencimientos, devoluciones, regalos y deseos.
+ * Los parámetros están al principio de .home. Hasta 760 px los bloques van en una columna.
+ */
+
+.home {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --home-title-size: clamp(26px,3.4vw,36px);
+  --home-block-min-width: 400px; /* Con el ancho actual deja dos columnas. */
+  --home-gap: 20px;
+  --home-block-padding: 20px;
+  --home-block-title-size: 18px;
+  --home-link-size: 14px;
+}
+
+.home-title {
+  margin-bottom: 24px;
+  font-size: var(--home-title-size);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(var(--home-block-min-width),1fr));
+  gap: var(--home-gap);
+}
+
+.home-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--home-block-padding);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.home-block-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-block-title {
+  font-size: var(--home-block-title-size);
+}
+
+.home-block-link {
+  color: var(--accent);
+  font-size: var(--home-link-size);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width:760px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}

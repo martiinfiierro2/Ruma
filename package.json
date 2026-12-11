@@ -1,0 +1,30 @@
+{
+  "name": "ruma",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Ruma: cartera de tickets, regalos, devoluciones y lista de deseos.",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "check:structure": "node scripts/check-structure.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitejs/plugin-react": "6.0.1",
+    "eslint": "10.2.1",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.2",
+    "globals": "17.5.0",
+    "vite": "8.4.2"
+  }
+}

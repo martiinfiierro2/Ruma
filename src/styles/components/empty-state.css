@@ -1,0 +1,25 @@
+/*
+ * ESTADO VACÍO
+ * Mensaje de las listas sin datos. Los parámetros están al principio de .empty-state.
+ */
+
+.empty-state {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --empty-padding: 20px;
+  --empty-title-size: 15px;
+  --empty-text-size: 14px;
+
+  padding: var(--empty-padding);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.empty-state-title {
+  font-size: var(--empty-title-size);
+}
+
+.empty-state-text {
+  margin-top: 4px;
+  font-size: var(--empty-text-size);
+}
