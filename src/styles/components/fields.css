@@ -1,0 +1,77 @@
+/*
+ * CAMPOS
+ * Etiqueta + control de formulario (.field), filas de campos y buscador. Parámetros en :root de esta hoja.
+ * Los controles miden 16 px de texto para que iOS no amplíe la página al enfocarlos.
+ */
+
+:root {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --field-height: 48px;
+  --field-label-size: 13px;
+  --field-text-size: 16px;
+  --field-gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field.is-wide {
+  flex: 2;
+}
+
+.field-label {
+  color: var(--muted);
+  font-size: var(--field-label-size);
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.search-field input {
+  width: 100%;
+  min-height: var(--field-height);
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  font-size: var(--field-text-size);
+}
+
+.field-row {
+  display: flex;
+  gap: var(--field-gap);
+}
+
+.field-row.is-end {
+  align-items: flex-end;
+}
+
+.search-field {
+  position: relative;
+  display: block;
+  color: var(--muted);
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+}
+
+.search-field input {
+  padding-left: 42px;
+  background: var(--surface);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.search-field input:focus-visible {
+  border-color: var(--accent);
+  outline-offset: 1px;
+}

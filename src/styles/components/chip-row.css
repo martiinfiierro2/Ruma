@@ -1,0 +1,36 @@
+/*
+ * FILTROS
+ * Chips en filas que saltan de línea: ningún filtro queda cortado ni escondido a la derecha.
+ * Parámetros al principio de .chip-row.
+ */
+
+.chip-row {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --chip-size: 14px;
+  --chip-padding: 14px;
+  --chip-gap: 8px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chip-gap);
+}
+
+.chip {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 var(--chip-padding);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--chip-size);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}

@@ -1,8 +1,26 @@
-/* Entrada única de estilos. Guía: docs/CSS.md. */
-@import './tokens.css';
-@import './base.css';
-@import './layout.css';
-@import './components/header.css';
-@import './components/empty-state.css';
-@import './pages/home.css';
-@import './pages/area.css';
+/*
+ * ENTRADA DE ESTILOS
+ * Solo @import, sin reglas. Orden: fuentes y valores generales → base → estructura → componentes → pantallas.
+ */
+
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components/logo.css";
+@import "./components/controls.css";
+@import "./components/fields.css";
+@import "./components/app-header.css";
+@import "./components/top-bar.css";
+@import "./components/tab-bar.css";
+@import "./components/state-tag.css";
+@import "./components/segmented.css";
+@import "./components/chip-row.css";
+@import "./components/empty-state.css";
+@import "./pages/biblioteca.css";
+@import "./pages/resguardos.css";
+@import "./pages/ticket.css";
+@import "./pages/ticket-form.css";
+@import "./pages/caja.css";
+@import "./pages/escaner.css";
+@import "./pages/perfil.css";

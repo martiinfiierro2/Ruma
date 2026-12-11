@@ -1,42 +1,89 @@
-// Estados y catálogos del dominio. La interfaz y, más adelante, la API leen de aquí:
-// cambiar una etiqueta o el orden se hace en este archivo, no en los componentes.
+// Catálogos y reglas del dominio. La interfaz lee de aquí: cambiar una etiqueta,
+// un orden o un umbral se hace en este archivo, no en los componentes.
 
-// Ciclo de una devolución, en orden. Cada paso puede llevar su justificante adjunto.
-export const returnStates = [
-  { id: "pendiente-entrega", label: "Pendiente de entregar" },
-  { id: "entregada", label: "Entregada" },
-  { id: "reembolso-pendiente", label: "Reembolso pendiente" },
-  { id: "completada", label: "Completada" },
-];
-
-// De dónde sale un plazo o una condición. Todo plazo debe tener origen confirmado.
-export const deadlineSources = [
-  { id: "ticket", label: "Impreso en el ticket" },
-  { id: "politica", label: "Política del comercio" },
-  { id: "manual", label: "Introducido a mano" },
-];
-
-// Cambios que se vigilan en un producto de la lista de deseos.
-export const wishAlerts = [
-  { id: "rebaja", label: "Baja de precio" },
-  { id: "agotado", label: "Fuera de stock" },
-  { id: "repuesto", label: "Vuelve a estar disponible" },
-];
-
-// Catálogo que muestra cada área como resumen de su funcionamiento (src/pages/Area.jsx).
-export const areaCatalogs = {
-  tickets: { title: "Origen de los plazos", items: deadlineSources },
-  devoluciones: { title: "Estados de una devolución", items: returnStates },
-  deseos: { title: "Avisos disponibles", items: wishAlerts },
-};
-
-// Avisos por defecto antes de que venza un plazo. El usuario podrá cambiarlos por ticket.
+// Avisos por defecto antes de que acabe un plazo (fase de notificaciones).
 export const reminderDefaults = {
   daysBefore: [7, 2], // Días de antelación de cada aviso; [] desactiva los avisos.
 };
 
-// Documentos admitidos al guardar un ticket o un justificante.
+// A partir de cuántos días restantes un plazo se marca como «pocos días».
+// Usa el primer aviso para que el color y la notificación lleguen a la vez.
+export const urgentDays = reminderDefaults.daysBefore[0] ?? 0;
+
+// Documentos admitidos al guardar un ticket.
 export const documentRules = {
   types: ["image/jpeg", "image/png", "image/webp", "application/pdf"],
   maxSizeMb: 10, // Tamaño máximo por archivo, en MB.
 };
+
+// Cámara del escáner.
+export const cameraSettings = {
+  idealWidth: 1920, // Resolución pedida a la cámara; el navegador da la más cercana que tenga.
+  idealHeight: 1080,
+  photoQuality: 0.92, // Calidad JPEG de la foto: 0–1. Más alto, más nítido y más pesado.
+};
+
+// Tipo de documento: cambia el formulario de alta (un ticket regalo no lleva importes).
+export const documentTypes = [
+  { id: "ticket", label: "Ticket", amounts: true },
+  { id: "regalo", label: "Ticket regalo", amounts: false },
+];
+
+// Destino de cada artículo dentro de un ticket.
+export const destinations = [
+  { id: "propio", label: "Para mí", icon: "user" },
+  { id: "regalo", label: "Regalo", icon: "gift" },
+  { id: "devolver", label: "Devolver", icon: "ret" },
+];
+
+// Tipos de plazo. `soon` es la etiqueta cuando quedan pocos días (tono urgent) y `active`
+// la etiqueta mientras sigue vivo, con su tono (`tone`).
+export const deadlineTypes = [
+  { id: "devolucion", label: "Devolución", soon: "Pocos días para devolver", active: "Para devolver", tone: "soon" },
+  { id: "cambio", label: "Cambio", soon: "Pocos días para cambiar", active: "Para cambiar", tone: "soon" },
+  { id: "garantia", label: "Garantía", soon: "La garantía acaba pronto", active: "Con garantía", tone: "active" },
+];
+
+// De dónde sale un plazo. Todo plazo debe tener origen: la app no supone plazos.
+export const deadlineSources = [
+  { id: "ticket", label: "Impreso en el ticket" },
+  { id: "politica", label: "Política de la tienda" },
+  { id: "manual", label: "Introducido a mano" },
+];
+
+// Unidades para indicar un plazo como duración desde la fecha de compra.
+export const durationUnits = [
+  { id: "dias", label: "días" },
+  { id: "meses", label: "meses" },
+  { id: "anios", label: "años" },
+];
+
+// Estados de un ticket que no dependen del tipo de plazo. `tone` elige el color (states.css).
+export const ticketStates = {
+  ended: { label: "Acabado", tone: "done" },
+  none: { label: "Sin plazos", tone: "none" },
+};
+
+// Filtros de Resguardos, en este orden.
+export const ticketFilters = [
+  { id: "todos", label: "Todos" },
+  { id: "devolver", label: "Para devolver" },
+  { id: "garantia", label: "Con garantía" },
+  { id: "regalos", label: "Regalos" },
+  { id: "acabados", label: "Acabados" },
+];
+
+// Estado de un deseo en su tienda. Lo rellenará la vigilancia de precios (fase 5).
+export const wishStates = [
+  { id: "rebajado", label: "Rebajado", tone: "active" },
+  { id: "agotado", label: "Fuera de stock", tone: "urgent" },
+  { id: "disponible", label: "Disponible de nuevo", tone: "done" },
+  { id: "sin-vigilancia", label: "Sin vigilancia", tone: "none" },
+];
+
+// Apariencia elegible en Perfil.
+export const themeOptions = [
+  { id: "sistema", label: "Sistema" },
+  { id: "claro", label: "Claro" },
+  { id: "oscuro", label: "Oscuro" },
+];

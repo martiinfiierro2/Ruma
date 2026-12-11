@@ -6,7 +6,13 @@ Alcance, funciones, modelo de datos y fases: **[PRODUCT.md](./PRODUCT.md)**.
 
 ## Estado actual
 
-Esqueleto de la interfaz en React 19 + Vite 8 + react-router-dom 7. Hay inicio con los cuatro bloques de pendientes, menú y una pantalla por área. **Todavía no se guarda nada**: no hay registro, almacenamiento, backend, avisos ni vigilancia de precios. Las listas muestran su estado vacío; no se inventan datos de ejemplo. La identidad visual es provisional.
+**App móvil** en React 19 + Vite 8 + react-router-dom 7. En escritorio se muestra en una columna centrada; la versión de escritorio propia está diseñada pero sin programar.
+
+Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
+
+**Todavía no se guarda nada**: los tickets viven en memoria y se pierden al recargar. No hay cuentas, backend, notificaciones, OCR ni vigilancia de precios; no se inventan datos de ejemplo.
+
+Pendiente de diseño o de decisión: añadir y ver un deseo, recorte del código de barras de la foto, generar un PDF a partir de la foto (necesita una dependencia), OCR, favicon definitivo (`public/favicon.svg` sigue siendo provisional) y la actualización de `PRODUCT.md` con las decisiones de interfaz.
 
 ## Arrancar
 
@@ -33,17 +39,29 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 
 | Quiero cambiar… | Archivo |
 | --- | --- |
-| Colores, fuentes, anchos, márgenes y radios generales | `src/styles/tokens.css` |
-| Áreas del menú, sus rutas y sus textos | `src/config/areas.js` (`areas`) |
-| Bloques de la pantalla inicial y su orden | `src/config/areas.js` (`homeBlocks`) |
-| Estados de una devolución, origen de plazos, tipos de aviso de deseos | `src/config/states.js` |
-| Avisos por defecto antes de un vencimiento | `reminderDefaults` en `src/config/states.js` |
+| Colores claro y oscuro, fuentes, radios y tiempos | `src/styles/tokens.css` |
+| Archivos de fuente | `src/assets/fonts/` (licencia al lado), declarados en `src/styles/fonts.css` |
+| Logo | `src/assets/brand/logo-claro.svg`, `logo-oscuro.svg`; `src/components/Logo.jsx`, `src/styles/components/logo.css` |
+| Textos de cualquier pantalla | `src/config/texts.js` |
+| Rutas, barra inferior, apartados de Biblioteca | `src/config/navigation.js` (`routes`, `tabs`, `tabBarPaths`, `shelves`) |
+| Tipos de documento, destinos de artículo, tipos y origen de plazos | `src/config/states.js` |
+| Etiquetas y tono de cada estado, filtros de Resguardos, estados de deseos | `src/config/states.js` (`deadlineTypes`, `ticketStates`, `ticketFilters`, `wishStates`) |
+| Cuándo un plazo pasa a «Pocos días» y avisos por defecto | `reminderDefaults` en `src/config/states.js` (`urgentDays` usa el primer aviso) |
 | Tipos y tamaño máximo de documentos | `documentRules` en `src/config/states.js` |
-| Cabecera y menú | `src/components/Header.jsx`, `src/styles/components/header.css` |
-| Mensaje de listas vacías | `src/components/EmptyState.jsx`, `src/styles/components/empty-state.css` |
-| Pantalla inicial | `src/pages/Home.jsx`, `src/styles/pages/home.css` |
-| Pantalla común de las áreas | `src/pages/Area.jsx`, `src/styles/pages/area.css` |
-| Rutas | `src/app/App.jsx` (se generan desde `areas`) |
+| Resolución y calidad de la foto de la cámara | `cameraSettings` en `src/config/states.js` |
+| Cálculo de plazos, estado y orden | `src/features/resguardos/deadlines.js` |
+| Formato de fechas e importes | `src/features/resguardos/format.js` |
+| Tickets en memoria (añadir, editar, eliminar, borrador) | `src/features/resguardos/TicketsProvider.jsx` |
+| Descargar y enviar el documento | `src/features/resguardos/documentFile.js` |
+| Formulario de ticket y sus valores iniciales | `src/features/resguardos/TicketForm.jsx`, `ticketValues.js` |
+| Pantallas de Resguardos, Ticket, Editar, Caja | `src/features/resguardos/*Page.jsx` |
+| Cámara y validación de archivos | `src/features/escaner/useCamera.js`, `documents.js` |
+| Escáner y Revisar y guardar | `src/features/escaner/EscanerPage.jsx`, `RevisarPage.jsx` |
+| Lista de deseos | `src/features/deseos/DeseosPage.jsx` |
+| Biblioteca, Avisos, Perfil, pantalla inexistente | `src/pages/` |
+| Tema elegido en Perfil | `src/app/useTheme.js` |
+| Estructura y rutas | `src/app/App.jsx` |
+| Estilo de una pantalla o componente | ver la tabla de `docs/CSS.md` |
 | Icono de la pestaña | `public/favicon.svg` (provisional) |
 
 Cada hoja de `styles/components/` y `styles/pages/` empieza con un bloque `AJUSTES` con sus parámetros frecuentes. Cambia esos valores antes de tocar las reglas de debajo.
@@ -53,20 +71,27 @@ Cada hoja de `styles/components/` y `styles/pages/` empieza con un bloque `AJUST
 ```text
 src/
   main.jsx               Arranque y router
-  app/App.jsx            Estructura de la app y rutas
-  pages/                 Una pantalla por ruta
-  components/            Piezas compartidas (cabecera, estado vacío…)
-  features/              Lógica y componentes de cada área cuando crezca (tickets/, devoluciones/, regalos/, deseos/)
-  config/                Textos, áreas, estados y parámetros editables, comentados
+  app/                   App.jsx (estructura y rutas) y useTheme.js (tema de Perfil)
+  pages/                 Pantallas sin lógica propia: Biblioteca, Avisos, Perfil, NotFound
+  components/            Piezas compartidas: cabeceras, barra inferior, logo, iconos, etiquetas, selectores, estado vacío
+  features/
+    resguardos/          Tickets en memoria, plazos y estado, lista, ticket, formulario, editar, caja
+    escaner/             Cámara, validación de archivos, escáner y Revisar y guardar
+    deseos/              Lista de deseos
+  config/                navigation.js, states.js, texts.js: rutas, reglas del dominio y textos, comentados
+  assets/
+    brand/               Logo claro y oscuro
+    fonts/               Inter, Bricolage Grotesque, IBM Plex Mono (OFL, licencia al lado)
   styles/
     index.css            Entrada única: solo @import
-    tokens.css           Valores generales y tema oscuro
+    fonts.css            @font-face de las fuentes locales
+    tokens.css           Valores generales, paleta claro/oscuro con light-dark()
     base.css, layout.css
     components/          Una hoja por componente compartido
     pages/               Una hoja por pantalla, con su móvil y movimiento reducido
 public/                  Archivos servidos tal cual
 scripts/                 Auditoría de estructura
-docs/                    Guías de retoque
+docs/                    Guías de retoque (CSS.md) y registro de cambios (CAMBIOS.md)
 ```
 
 `scripts/check-structure.mjs` rechaza carpetas de `src/` que no estén en esa lista, imports rotos y archivos que nadie importa.

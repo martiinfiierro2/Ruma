@@ -1,22 +1,64 @@
 /*
  * ESTRUCTURA
- * Contenedor de la app y ancho del contenido principal.
- * El ancho máximo y los márgenes laterales están en tokens.css.
+ * Columna de la app (en escritorio, centrada con el ancho de --app-width) y zona de contenido.
+ * Los parámetros están al principio de .app. Móvil: hasta 760 px la columna ocupa toda la pantalla.
  */
 
 .app {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --app-desktop-margin: 24px;
+  --app-content-top: 8px;
+  --app-content-bottom: 32px;
+  --page-title-size: 30px;
+  --section-title-size: 18px;
+  --page-intro-size: 14px;
+
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  width: min(100%, var(--app-width));
+  min-height: calc(100svh - 2 * var(--app-desktop-margin));
+  margin: var(--app-desktop-margin) auto;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 12px 40px var(--shadow);
 }
 
 .app-main {
+  display: flex;
   flex: 1;
-  width: min(100%,var(--content-width));
-  margin-inline: auto;
-  padding: 32px var(--page-gutter) 64px;
+  flex-direction: column;
+  padding: var(--app-content-top) var(--page-gutter) var(--app-content-bottom);
 }
 
 .app-main:focus {
   outline: none;
+}
+
+/* Pantallas a sangre (cámara, caja): sin márgenes ni barra. */
+.app-main.is-bleed {
+  padding: 0;
+}
+
+.page-title {
+  font-size: var(--page-title-size);
+}
+
+.section-title {
+  font-size: var(--section-title-size);
+}
+
+.page-intro {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: var(--page-intro-size);
+}
+
+@media (max-width: 760px) {
+  .app {
+    min-height: 100svh;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

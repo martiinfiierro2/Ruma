@@ -1,0 +1,51 @@
+/*
+ * LOGO
+ * Símbolo y palabra «ruma». La palabra se escala con el símbolo (proporción elegida: 0,40).
+ * Parámetros al principio de .logo. Sin variantes móviles.
+ */
+
+.logo {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --logo-size: 44px;
+  --logo-word-ratio: .40;
+  --logo-gap-ratio: .12;
+  --logo-word-weight: 650;
+  --logo-word-tracking: -.035em;
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--logo-size) * var(--logo-gap-ratio));
+}
+
+.logo-mark {
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+
+.logo-word {
+  font-family: var(--font-heading);
+  font-size: calc(var(--logo-size) * var(--logo-word-ratio));
+  font-weight: var(--logo-word-weight);
+  letter-spacing: var(--logo-word-tracking);
+  color: var(--ink);
+}
+
+/* Versión del tema activo: el atributo de Perfil manda sobre el sistema. */
+.logo-dark,
+:root[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .logo-dark {
+    display: block;
+  }
+}

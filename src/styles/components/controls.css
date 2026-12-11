@@ -1,0 +1,111 @@
+/*
+ * CONTROLES
+ * Botones de texto (.button), botones de icono (.icon-button), «+ Añadir» (.add-button),
+ * barra de acciones fija abajo (.action-bar) y tarjetas (.card). Parámetros en :root de esta hoja.
+ */
+
+:root {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --button-height: 48px;
+  --button-padding: 18px;
+  --button-size: 15px;
+  --button-weight: 600;
+  --add-button-size: 14px;
+  --card-padding: 16px;
+  --action-bar-padding: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--button-height);
+  padding: 0 var(--button-padding);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--button-size);
+  font-weight: var(--button-weight);
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) var(--ease-out);
+}
+
+.button.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) var(--ease-out);
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  border: 1px dashed var(--accent-line);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--add-button-size);
+  font-weight: var(--button-weight);
+}
+
+/* Acciones principales de la pantalla, siempre al alcance del pulgar. */
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  margin: auto calc(var(--page-gutter) * -1) calc(var(--app-content-bottom) * -1);
+  padding: var(--action-bar-padding) var(--page-gutter) calc(var(--action-bar-padding) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.action-bar .button {
+  flex: 1;
+}
+
+.card {
+  padding: var(--card-padding);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.button:active,
+.icon-button:active {
+  transform: scale(var(--press-scale));
+}
+
+.button:disabled {
+  opacity: .5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    background: var(--soft);
+  }
+
+  .button:not(.is-primary):hover,
+  .add-button:hover {
+    background: var(--accent-soft);
+  }
+}
