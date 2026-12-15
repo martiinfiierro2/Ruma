@@ -66,7 +66,7 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Pantallas de Lista de deseos, Deseo, Nuevo, Editar | `src/features/deseos/*Page.jsx` |
 | Menú ⋯ de Ticket y Deseo | `src/components/OptionsMenu.jsx` |
 | Biblioteca, Avisos, Perfil, pantalla inexistente | `src/pages/` |
-| Tema elegido en Perfil | `src/app/useTheme.js` |
+| Tema elegido en Perfil (se guarda en localStorage) | `src/app/useTheme.js`; clave en `src/config/storage.js` (`themeKey`) |
 | Estructura y rutas | `src/app/App.jsx` |
 | Estilo de una pantalla o componente | ver la tabla de `docs/CSS.md` |
 | Icono de la pestaña (claro y oscuro según el sistema) | `public/favicon.svg` |

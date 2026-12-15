@@ -82,3 +82,11 @@ Marca: paleta ciruela, Inter, Bricolage Grotesque e IBM Plex Mono locales, y log
 **Archivos.** `PRODUCT.md`, `README.md`.
 
 **Cómo se verificó.** Revisión del texto contra el código y las decisiones guardadas.
+
+## Tema guardado · 15/12/2026
+
+**Qué se cambió.** El tema elegido en Perfil (Sistema, Claro u Oscuro) se guarda en localStorage y se recupera al abrir la app. Un valor no válido o un navegador sin almacenamiento vuelven a «Sistema».
+
+**Archivos.** `src/app/useTheme.js`, `src/config/storage.js` (`themeKey`), `README.md`.
+
+**Cómo se verificó.** Lint, `check:structure` y build en verde. Sin recorrido de navegador.
