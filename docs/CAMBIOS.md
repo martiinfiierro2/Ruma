@@ -74,3 +74,11 @@ Marca: paleta ciruela, Inter, Bricolage Grotesque e IBM Plex Mono locales, y log
 **Archivos.** `public/favicon.svg`, `README.md`.
 
 **Cómo se verificó.** Captura del SVG en tema claro y oscuro. Sin recorrido de la app.
+
+## PRODUCT.md al día · 15/12/2026
+
+**Qué se cambió.** `PRODUCT.md` recoge las decisiones de interfaz del 11/12/2026 (sin pantalla de inicio, Biblioteca · Escanear · Perfil, sin seguimiento de devoluciones ni enlaces revocables, regalos solo con su ticket, código de barras en Enseñar en caja), las funciones que existen, el modelo de datos actual y el estado de cada fase.
+
+**Archivos.** `PRODUCT.md`, `README.md`.
+
+**Cómo se verificó.** Revisión del texto contra el código y las decisiones guardadas.
