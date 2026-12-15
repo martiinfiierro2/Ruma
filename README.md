@@ -12,7 +12,7 @@ Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con bus
 
 **Se guarda en el dispositivo**: tickets (con su documento original) y deseos quedan en el navegador (IndexedDB) y sobreviven a recargar. No se sincronizan entre dispositivos: no hay cuentas, backend, notificaciones, OCR ni vigilancia de precios. No se inventan datos de ejemplo.
 
-Pendiente de diseño o de decisión: generar un PDF a partir de la foto (necesita una dependencia), OCR y la actualización de `PRODUCT.md` con las decisiones de interfaz.
+Pendiente de diseño o de decisión: generar un PDF a partir de la foto (necesita una dependencia), OCR y la forma de la versión de escritorio.
 
 ## Arrancar
 
