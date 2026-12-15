@@ -1,7 +1,6 @@
 import { createContext, useContext } from "react";
 
-// Tickets guardados y borrador del escáner. Vive en memoria: se pierde al recargar
-// hasta que exista el almacenamiento privado (fase 1 de PRODUCT.md).
+// Tickets guardados en el dispositivo y borrador del escáner (TicketsProvider.jsx).
 export const TicketsContext = createContext(null);
 
 export function useTickets() {

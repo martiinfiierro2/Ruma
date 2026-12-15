@@ -115,6 +115,7 @@ export const texts = {
     reminders: "Recordatorios de plazos",
     remindersValue: days => (days.length ? `${days.join(" y ")} días antes` : "Desactivados"),
     account: "Cuenta",
-    accountText: "Las cuentas llegarán con el almacenamiento privado. Por ahora, lo que guardes se pierde al cerrar la app.",
+    accountText: "Las cuentas llegarán con el almacenamiento privado. Por ahora, lo que guardas se queda en este dispositivo y no se sincroniza.",
+    accountMemory: "Este navegador no permite guardar datos: lo que añadas se perderá al cerrar la app.",
   },
 };

@@ -2,11 +2,13 @@ import AppHeader from "../components/AppHeader";
 import Segmented from "../components/Segmented";
 import { reminderDefaults, themeOptions } from "../config/states";
 import { texts } from "../config/texts";
+import { useTickets } from "../features/resguardos/TicketsContext";
 
 // Perfil: apariencia (funciona ya), recordatorios (solo lectura hasta que haya notificaciones)
-// y cuenta (llega con el almacenamiento privado).
+// y cuenta (llega con el almacenamiento privado; hasta entonces, se guarda en el dispositivo).
 export default function Perfil({ theme, onThemeChange }) {
   const t = texts.perfil;
+  const { storage } = useTickets();
   return (
     <>
       <AppHeader />
@@ -24,7 +26,7 @@ export default function Perfil({ theme, onThemeChange }) {
 
       <section className="card profile-section" aria-labelledby="perfil-cuenta">
         <h2 id="perfil-cuenta" className="section-title">{t.account}</h2>
-        <p className="profile-text">{t.accountText}</p>
+        <p className="profile-text">{storage === "memory" ? t.accountMemory : t.accountText}</p>
       </section>
     </>
   );
