@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Icon from "../../components/Icon";
+import BarcodeCrop from "./BarcodeCrop";
+import BarcodeView from "./BarcodeView";
 import { useTickets } from "./TicketsContext";
 import { routes } from "../../config/navigation";
 import { texts } from "../../config/texts";
@@ -30,15 +32,63 @@ function useWakeLock() {
   }, []);
 }
 
+const t = texts.caja;
+
+// Foto del ticket: el código de barras ampliado si está marcado, o la foto entera.
+// El recuadro (`ticket.barcode`) se guarda con el ticket; la foto no se toca.
+function ImageDocument({ ticket, onSaveBox, onRemoveBox }) {
+  const [cropping, setCropping] = useState(false);
+  const [whole, setWhole] = useState(false);
+  const box = ticket.barcode;
+  const alt = `${t.title}: ${ticket.store}`;
+
+  if (cropping) {
+    return (
+      <BarcodeCrop
+        src={ticket.document.url}
+        initial={box}
+        onCancel={() => setCropping(false)}
+        onSave={next => {
+          onSaveBox(next);
+          setWhole(false);
+          setCropping(false);
+        }}
+      />
+    );
+  }
+
+  return (
+    <>
+      {box && (
+        <div className="caja-switch" role="group" aria-label={t.view}>
+          <button type="button" aria-pressed={!whole} onClick={() => setWhole(false)}>{t.showCode}</button>
+          <button type="button" aria-pressed={whole} onClick={() => setWhole(true)}>{t.showWhole}</button>
+        </div>
+      )}
+      {box && !whole ? (
+        <BarcodeView src={ticket.document.url} box={box} alt={alt} />
+      ) : (
+        <img className="caja-image" src={ticket.document.url} alt={alt} />
+      )}
+      <div className="caja-actions">
+        <button type="button" className="button" onClick={() => setCropping(true)}>
+          <Icon name="scan" size={20} stroke={2} />
+          {box ? t.recrop : t.markCode}
+        </button>
+        {box && <button type="button" className="button" onClick={onRemoveBox}>{t.removeCrop}</button>}
+      </div>
+    </>
+  );
+}
+
 export default function CajaPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { tickets } = useTickets();
+  const { tickets, updateTicket } = useTickets();
   const ticket = tickets.find(item => item.id === id);
   useWakeLock();
 
   const close = () => navigate(ticket ? routes.ticket(id) : routes.resguardos);
-  const t = texts.caja;
 
   return (
     <div className="caja">
@@ -50,7 +100,11 @@ export default function CajaPage() {
         <span className="caja-spacer" />
       </header>
       {ticket?.document.kind === "image" && (
-        <img className="caja-image" src={ticket.document.url} alt={`${t.title}: ${ticket.store}`} />
+        <ImageDocument
+          ticket={ticket}
+          onSaveBox={box => updateTicket(ticket.id, { barcode: box })}
+          onRemoveBox={() => updateTicket(ticket.id, { barcode: null })}
+        />
       )}
       {ticket?.document.kind === "pdf" && (
         <div className="caja-pdf">

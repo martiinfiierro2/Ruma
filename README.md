@@ -8,11 +8,11 @@ Alcance, funciones, modelo de datos y fases: **[PRODUCT.md](./PRODUCT.md)**.
 
 **App móvil** en React 19 + Vite 8 + react-router-dom 7. En escritorio se muestra en una columna centrada; la versión de escritorio propia está diseñada pero sin programar.
 
-Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock), Lista de deseos (añadir con enlace, precio, tu precio y captura; ver, editar y eliminar), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
+Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock, y el código de barras marcado sobre la foto y ampliado), Lista de deseos (añadir con enlace, precio, tu precio y captura; ver, editar y eliminar), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
 
 **Se guarda en el dispositivo**: tickets (con su documento original) y deseos quedan en el navegador (IndexedDB) y sobreviven a recargar. No se sincronizan entre dispositivos: no hay cuentas, backend, notificaciones, OCR ni vigilancia de precios. No se inventan datos de ejemplo.
 
-Pendiente de diseño o de decisión: recorte del código de barras de la foto, generar un PDF a partir de la foto (necesita una dependencia), OCR, favicon definitivo (`public/favicon.svg` sigue siendo provisional) y la actualización de `PRODUCT.md` con las decisiones de interfaz.
+Pendiente de diseño o de decisión: generar un PDF a partir de la foto (necesita una dependencia), OCR, favicon definitivo (`public/favicon.svg` sigue siendo provisional) y la actualización de `PRODUCT.md` con las decisiones de interfaz.
 
 ## Arrancar
 
@@ -56,6 +56,8 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Descargar y enviar el documento | `src/features/resguardos/documentFile.js` |
 | Formulario de ticket y sus valores iniciales | `src/features/resguardos/TicketForm.jsx`, `ticketValues.js` |
 | Pantallas de Resguardos, Ticket, Editar, Caja | `src/features/resguardos/*Page.jsx` |
+| Recuadro del código de barras (inicial, mínimo, paso de teclado) | `src/config/states.js` (`barcodeCrop`) |
+| Marcar y ampliar el código de barras | `src/features/resguardos/BarcodeCrop.jsx`, `BarcodeView.jsx`, `barcodeBox.js` |
 | Cámara y validación de archivos | `src/features/escaner/useCamera.js`, `documents.js` |
 | Escáner y Revisar y guardar | `src/features/escaner/EscanerPage.jsx`, `RevisarPage.jsx` |
 | Deseos guardados (añadir, editar, eliminar) | `src/features/deseos/DeseosProvider.jsx` |

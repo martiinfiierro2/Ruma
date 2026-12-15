@@ -134,6 +134,9 @@ Qué tono lleva cada estado se decide en `src/config/states.js` (`tone`). Con `p
 | | `--form-hint-size`, `--form-error-size` | `13px`, `14px` | Ayudas y errores |
 | `caja.css` | `--caja-bg`, `--caja-ink`, `--caja-muted` | `#ffffff`, `#2a2528`, `#665e62` | Colores fijos: siempre blanco para el lector de la caja |
 | | `--caja-padding`, `--caja-title-size`, `--caja-note-size` | `16px`, `18px`, `13px` | Relleno, título y nota |
+| | `--caja-switch-size` | `14px` | Texto del selector Código / Ticket entero |
+| | `--caja-crop-line`, `--caja-crop-line-width` | `#ff6fb2`, `3px` | Color y grosor del recuadro al marcar el código |
+| | `--caja-crop-shade` | `rgba(20, 17, 19, .55)` | Oscurecido de la foto fuera del recuadro |
 | `deseos.css` | `--deseos-gap` | `12px` | Separación entre resumen y lista |
 | | `--wish-row-padding`, `--wish-row-min-height` | `12px`, `72px` | Relleno y alto mínimo de cada fila |
 | | `--wish-row-name-size`, `--wish-row-text-size` | `16px`, `13px` | Producto y texto secundario de la fila |
