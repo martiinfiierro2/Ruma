@@ -1,7 +1,7 @@
 /*
  * TICKET
- * Detalle de un ticket: estado, plazos, ticket en papel, documento original, menú ⋯ y barra
- * Descargar / Enviar. Parámetros al principio de .ticket y .ticket-menu.
+ * Detalle de un ticket: estado, plazos, ticket en papel, documento original y barra
+ * Descargar / Enviar. Parámetros al principio de .ticket.
  */
 
 .ticket {
@@ -170,66 +170,4 @@
 
 .deadline-row.is-ended {
   color: var(--muted);
-}
-
-.ticket-menu {
-  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
-  --ticket-menu-width: 220px;
-  --ticket-menu-offset: 4px;
-  --ticket-menu-text-size: 15px;
-
-  position: relative;
-}
-
-.ticket-menu-list {
-  position: absolute;
-  top: calc(100% + var(--ticket-menu-offset));
-  right: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  width: var(--ticket-menu-width);
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  box-shadow: 0 10px 30px var(--shadow);
-  transform-origin: top right;
-  animation: ticket-menu-in var(--t-menu) var(--ease-out);
-}
-
-.ticket-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: var(--tap);
-  padding: 0 10px;
-  border: 0;
-  border-radius: var(--radius-small);
-  background: transparent;
-  font-size: var(--ticket-menu-text-size);
-  text-align: left;
-}
-
-.ticket-menu-item.is-danger {
-  color: var(--danger);
-}
-
-@keyframes ticket-menu-in {
-  from {
-    opacity: 0;
-    transform: scale(.96);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ticket-menu-item:hover {
-    background: var(--soft);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticket-menu-list {
-    animation: none;
-  }
 }

@@ -1,0 +1,187 @@
+/*
+ * DESEOS
+ * Lista de deseos (filas), ficha de un deseo (captura, precios, nota) y captura del formulario.
+ * El formulario usa la maquetación de ticket-form.css. Parámetros al principio de .deseos, .wish y .wish-form-capture.
+ */
+
+.deseos {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --deseos-gap: 12px;
+  --wish-row-padding: 12px;
+  --wish-row-min-height: 72px;
+  --wish-row-name-size: 16px;
+  --wish-row-text-size: 13px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--deseos-gap);
+}
+
+.deseos-summary {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--wish-row-text-size);
+}
+
+.wish-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.wish-list li + li {
+  border-top: 1px solid var(--soft);
+}
+
+.wish-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--wish-row-min-height);
+  padding: var(--wish-row-padding);
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.wish-row-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wish-row-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wish-row-name,
+.wish-row-store {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wish-row-name {
+  font-size: var(--wish-row-name-size);
+  font-weight: 600;
+}
+
+.wish-row-price {
+  flex: none;
+  font-size: var(--wish-row-text-size);
+}
+
+.wish-row-store {
+  color: var(--muted);
+  font-size: var(--wish-row-text-size);
+}
+
+.wish {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --wish-gap: 14px;
+  --wish-name-size: 22px;
+  --wish-text-size: 14px;
+  --wish-price-size: 18px;
+  --wish-capture-max-height: 320px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--wish-gap);
+  padding-bottom: var(--wish-gap);
+}
+
+.wish-capture {
+  width: 100%;
+  max-height: var(--wish-capture-max-height);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  object-fit: contain;
+}
+
+.wish-name {
+  font-size: var(--wish-name-size);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.wish-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: var(--wish-text-size);
+}
+
+.wish-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wish-price-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.wish-prices dt {
+  color: var(--muted);
+  font-size: var(--wish-text-size);
+}
+
+.wish-prices dd {
+  margin: 0;
+  font-size: var(--wish-price-size);
+  font-weight: 600;
+}
+
+.wish-gap {
+  color: var(--accent);
+  font-size: var(--wish-text-size);
+}
+
+.wish-note {
+  color: var(--muted);
+  font-size: var(--wish-text-size);
+}
+
+/* Captura dentro del formulario de alta y edición. */
+.wish-form-capture {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --wish-form-capture-height: 160px;
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.wish-form-capture img {
+  display: block;
+  width: 100%;
+  height: var(--wish-form-capture-height);
+  object-fit: contain;
+}
+
+.wish-form-capture .icon-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wish-row:hover {
+    background: var(--soft);
+  }
+}
