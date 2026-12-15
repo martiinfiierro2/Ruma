@@ -1,25 +1,34 @@
 /*
  * ESTADO VACÍO
- * Mensaje de las listas sin datos. Los parámetros están al principio de .empty-state.
+ * Mensaje de las listas sin datos, con acción opcional. Parámetros al principio de .empty-state.
  */
 
 .empty-state {
   /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
-  --empty-padding: 20px;
-  --empty-title-size: 15px;
+  --empty-padding: 24px 20px;
+  --empty-title-size: 16px;
   --empty-text-size: 14px;
 
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   padding: var(--empty-padding);
-  border: 1px dashed var(--line);
+  border: 1px dashed var(--accent-line);
   border-radius: var(--radius);
   color: var(--muted);
 }
 
 .empty-state-title {
+  color: var(--ink);
   font-size: var(--empty-title-size);
+  font-weight: 600;
 }
 
 .empty-state-text {
-  margin-top: 4px;
   font-size: var(--empty-text-size);
+}
+
+.empty-state .button {
+  margin-top: 10px;
 }

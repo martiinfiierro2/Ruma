@@ -1,0 +1,25 @@
+/*
+ * PERFIL
+ * Apariencia, recordatorios y cuenta. Parámetros al principio de .profile-section.
+ */
+
+.profile-section {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --profile-gap: 12px;
+  --profile-text-size: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--profile-gap);
+  margin-top: var(--profile-gap);
+}
+
+.profile-value {
+  color: var(--accent);
+  font-size: var(--profile-text-size);
+}
+
+.profile-text {
+  color: var(--muted);
+  font-size: var(--profile-text-size);
+}

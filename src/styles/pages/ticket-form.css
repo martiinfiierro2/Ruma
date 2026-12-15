@@ -1,0 +1,58 @@
+/*
+ * FORMULARIO DE TICKET
+ * Revisar y guardar (tras escanear) y Editar ticket: secciones, artículos, plazos y errores.
+ * Parámetros al principio de .ticket-form.
+ */
+
+.ticket-form {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --form-gap: 14px;
+  --form-item-padding: 12px;
+  --form-hint-size: 13px;
+  --form-error-size: 14px;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--form-gap);
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: var(--form-item-padding);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+
+.form-item .field input,
+.form-item .field select {
+  background: var(--surface);
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: var(--form-hint-size);
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: var(--form-error-size);
+  font-weight: 600;
+}
+
+.revisar-document {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}

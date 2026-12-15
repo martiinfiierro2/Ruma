@@ -1,0 +1,46 @@
+/*
+ * ETIQUETA DE ESTADO
+ * Píldora de estado de tickets y deseos. Los colores de cada tono están en tokens.css (--tone-*).
+ */
+
+.state-tag {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --state-tag-size: 12px;
+  --state-tag-padding: 4px 9px;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: var(--state-tag-padding);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: var(--state-tag-size);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.state-tag.tone-urgent {
+  background: var(--tone-urgent-bg);
+  color: var(--tone-urgent-ink);
+}
+
+.state-tag.tone-soon {
+  background: var(--tone-soon-bg);
+  color: var(--tone-soon-ink);
+}
+
+.state-tag.tone-active {
+  background: var(--tone-active-bg);
+  color: var(--tone-active-ink);
+}
+
+.state-tag.tone-done {
+  background: var(--tone-done-bg);
+  color: var(--tone-done-ink);
+}
+
+.state-tag.tone-none {
+  border-color: var(--line);
+  color: var(--tone-none-ink);
+}

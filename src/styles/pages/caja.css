@@ -1,0 +1,65 @@
+/*
+ * ENSEÑAR EN CAJA
+ * Documento original a pantalla completa sobre blanco, en cualquier tema, para que el lector
+ * de la caja lo lea bien. Parámetros al principio de .caja.
+ */
+
+.caja {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --caja-bg: #ffffff;
+  --caja-ink: #2a2528;
+  --caja-muted: #665e62;
+  --caja-padding: 16px;
+  --caja-title-size: 18px;
+  --caja-note-size: 13px;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--caja-padding);
+  min-height: 100svh;
+  padding: env(safe-area-inset-top) var(--caja-padding) calc(var(--caja-padding) + env(safe-area-inset-bottom));
+  background: var(--caja-bg);
+  color: var(--caja-ink);
+  color-scheme: light;
+}
+
+.caja-header {
+  display: flex;
+  align-items: center;
+  margin-inline: -8px;
+}
+
+.caja-title {
+  flex: 1;
+  font-size: var(--caja-title-size);
+  text-align: center;
+}
+
+.caja-spacer {
+  width: var(--tap);
+}
+
+.caja-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+}
+
+.caja-pdf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.caja-note {
+  color: var(--caja-muted);
+  font-size: var(--caja-note-size);
+}
+
+.caja .button.is-primary {
+  border-color: var(--caja-ink);
+  background: var(--caja-ink);
+  color: var(--caja-bg);
+}

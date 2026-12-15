@@ -1,0 +1,28 @@
+/*
+ * CABECERA PRINCIPAL
+ * Logo y campana de Biblioteca y Perfil. Parámetros al principio de .app-header. Sin variantes móviles.
+ */
+
+.app-header {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --app-header-padding: 8px;
+  --app-header-gap: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--app-header-gap);
+  padding-top: calc(var(--app-header-padding) + env(safe-area-inset-top));
+}
+
+.app-header-home {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  border-radius: var(--radius-small);
+}
+
+.app-header .icon-button {
+  margin-right: -10px;
+  color: var(--ink);
+}

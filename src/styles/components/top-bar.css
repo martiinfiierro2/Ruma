@@ -1,0 +1,35 @@
+/*
+ * BARRA SUPERIOR
+ * Volver, título y acciones de las pantallas interiores. Parámetros al principio de .top-bar.
+ */
+
+.top-bar {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --top-bar-title-size: 20px;
+  --top-bar-gap: 12px;
+
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 calc(var(--page-gutter) * -1) var(--top-bar-gap);
+  padding: env(safe-area-inset-top) 8px 0;
+  background: var(--bg);
+}
+
+.top-bar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--top-bar-title-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-bar-actions {
+  display: flex;
+  min-width: var(--tap);
+  justify-content: flex-end;
+}

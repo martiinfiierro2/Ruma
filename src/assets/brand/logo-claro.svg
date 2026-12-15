@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><defs><linearGradient id="ruma-glow-l" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#d63c8c" stop-opacity="0"></stop>
+<stop offset="1" stop-color="#d63c8c" stop-opacity="0.38"></stop>
+</linearGradient></defs>
+<g stroke="#6b2d5c" stroke-width="3" stroke-linejoin="round">
+<path transform="rotate(8 100 110) translate(10 -14)" fill="#e7cfdf" d="M60 40H140a8 8 0 0 1 8 8V156l-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8V48a8 8 0 0 1 8-8Z"></path>
+<path transform="rotate(-9 100 110) translate(-8 -8)" fill="#c48fb4" d="M60 40H140a8 8 0 0 1 8 8V156l-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8V48a8 8 0 0 1 8-8Z"></path>
+<path fill="#fdfaf6" d="M60 40H140a8 8 0 0 1 8 8V156l-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8V48a8 8 0 0 1 8-8Z"></path>
+</g>
+<rect x="64" y="54" width="44" height="10" rx="3" fill="#6b2d5c"></rect>
+<rect x="114" y="54" width="22" height="10" rx="3" fill="#dcc6d4"></rect>
+<rect x="64" y="72" width="72" height="5" rx="2.5" fill="#dcc6d4"></rect>
+<rect x="64" y="82" width="54" height="5" rx="2.5" fill="#dcc6d4"></rect>
+<rect x="64" y="96" width="40" height="5" rx="2.5" fill="#b48aa6"></rect>
+<rect x="120" y="96" width="16" height="5" rx="2.5" fill="#6b2d5c"></rect>
+<rect x="64" y="106" width="30" height="5" rx="2.5" fill="#b48aa6"></rect>
+<rect x="120" y="106" width="16" height="5" rx="2.5" fill="#6b2d5c"></rect>
+<line x1="64" y1="121" x2="136" y2="121" stroke="#b48aa6" stroke-width="2" stroke-dasharray="3 3"></line>
+<rect x="64" y="128" width="26" height="7" rx="2" fill="#6b2d5c"></rect>
+<rect x="110" y="128" width="26" height="7" rx="2" fill="#6b2d5c"></rect>
+<g fill="#2a2528">
+<rect x="64" y="141" width="3" height="11"></rect><rect x="69" y="141" width="1.5" height="11"></rect><rect x="72.5" y="141" width="4" height="11"></rect><rect x="79" y="141" width="1.5" height="11"></rect><rect x="82.5" y="141" width="2.5" height="11"></rect><rect x="87.5" y="141" width="1.5" height="11"></rect><rect x="91" y="141" width="4" height="11"></rect><rect x="97" y="141" width="2" height="11"></rect><rect x="101.5" y="141" width="1.5" height="11"></rect><rect x="105" y="141" width="3.5" height="11"></rect><rect x="110.5" y="141" width="1.5" height="11"></rect><rect x="114" y="141" width="2.5" height="11"></rect><rect x="119" y="141" width="4" height="11"></rect><rect x="125" y="141" width="1.5" height="11"></rect><rect x="128.5" y="141" width="2.5" height="11"></rect><rect x="133" y="141" width="3" height="11"></rect>
+</g>
+<rect x="30" y="84" width="140" height="24" fill="url(#ruma-glow-l)"></rect>
+<line x1="30" y1="108" x2="170" y2="108" stroke="#d63c8c" stroke-width="4" stroke-linecap="round"></line>
+<path d="M36 48V34a10 10 0 0 1 10-10H60M140 24H154a10 10 0 0 1 10 10V48M164 158V172a10 10 0 0 1-10 10H140M60 182H46a10 10 0 0 1-10-10V158" fill="none" stroke="#6b2d5c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

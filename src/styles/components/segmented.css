@@ -1,0 +1,36 @@
+/*
+ * SELECTOR SEGMENTADO
+ * Una opción entre pocas (tipo de documento, tema, duración o fecha). Parámetros al principio de .segmented.
+ */
+
+.segmented {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --segmented-padding: 4px;
+  --segmented-size: 14px;
+
+  display: flex;
+  gap: var(--segmented-padding);
+  padding: var(--segmented-padding);
+  border-radius: var(--radius-control);
+  background: var(--soft);
+}
+
+.segmented-option {
+  flex: 1;
+  min-height: calc(var(--tap) - 2 * var(--segmented-padding));
+  padding: 0 10px;
+  border: 0;
+  border-radius: calc(var(--radius-control) - var(--segmented-padding));
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--segmented-size);
+  font-weight: 500;
+  transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
+}
+
+.segmented-option[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px var(--shadow);
+}

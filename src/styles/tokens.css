@@ -1,61 +1,91 @@
 /*
  * VALORES GENERALES
- * Fuentes, paletas claro/oscuro, anchos, márgenes, radios y movimiento.
- * Identidad provisional: se sustituirá al definir la marca de Ruma.
+ * Fuentes, paleta (claro y oscuro en la misma línea con light-dark()), anchos, radios y movimiento.
+ * El tema lo elige el sistema o Perfil (atributo data-theme en <html>). Móvil: hasta 760 px.
  */
 
 :root {
-  /* Tipografía. Los tamaños específicos se eligen en cada página. */
-  --font-body: system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-heading: var(--font-body);
+  /* Tipografía. Los tamaños concretos se eligen en cada hoja. */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Bricolage Grotesque", var(--font-body);
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
   --text-base: 16px;
+  --heading-weight: 650;
 
-  /* Movimiento compartido. */
-  --ease-out: cubic-bezier(.23,1,.32,1);
+  /* Movimiento compartido. 0ms desactiva la transición. */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
   --t-hover: 160ms;
+  --t-press: 120ms;
+  --t-menu: 180ms;
+  --press-scale: .97;
 
   /* Anchos, márgenes y radios. */
-  --content-width: 1120px;
-  --page-gutter: clamp(20px,5vw,64px);
-  --radius: 12px;
-  --radius-small: 6px;
+  --app-width: 480px;
+  --page-gutter: 20px;
+  --radius: 16px;
+  --radius-control: 12px;
+  --radius-small: 8px;
+  --tap: 44px;
 
-  /* Paleta clara. */
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --ink: #23292a;
-  --muted: #5f6763;
-  --line: #d9d5cb;
-  --accent: #2f6f5e;
-  --on-accent: #ffffff;
-  --focus: #1f5fbf;
+  /* Paleta: light-dark(claro, oscuro). */
+  --bg: light-dark(#f6f4ef, #1c1819);
+  --backdrop: light-dark(#ebe6e0, #141113);
+  --surface: light-dark(#ffffff, #262123);
+  --paper: light-dark(#fdfaf6, #2b2528);
+  --ink: light-dark(#2a2528, #efebec);
+  --muted: light-dark(#665e62, #b3a8ad);
+  --line: light-dark(#ddd5d2, #3a3236);
+  --soft: light-dark(#efe8e5, #2f292c);
+  --accent: light-dark(#6b2d5c, #e2a3cf);
+  --on-accent: light-dark(#ffffff, #2a1424);
+  --accent-soft: light-dark(#f1e4ec, #3d2536);
+  --accent-line: light-dark(#c9b4c2, #6a4a60);
+  --scan: light-dark(#d63c8c, #ff6fb2);
+  --focus: light-dark(#1f5fbf, #9cc2ff);
+  --danger: light-dark(#8f1d2c, #ffb3bd);
+  --shadow: light-dark(rgba(42, 37, 40, .10), rgba(0, 0, 0, .45));
 
-  color-scheme: light;
-  background: var(--bg);
+  /* Tonos de estado: fondo y texto de cada etiqueta (states.js elige el tono). */
+  --tone-urgent-bg: light-dark(#fbe1e4, #4a1d25);
+  --tone-urgent-ink: light-dark(#8f1d2c, #ffb3bd);
+  --tone-soon-bg: light-dark(#fcebd2, #45300f);
+  --tone-soon-ink: light-dark(#7a4300, #ffcf8a);
+  --tone-active-bg: var(--accent-soft);
+  --tone-active-ink: var(--accent);
+  --tone-done-bg: var(--soft);
+  --tone-done-ink: light-dark(#4f484b, #c9bfc4);
+  --tone-none-ink: var(--muted);
+
+  color-scheme: light dark;
+  background: var(--backdrop);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Solo las diferencias del modo oscuro. Sigue la preferencia del sistema hasta que haya selector. */
-@media (prefers-color-scheme: dark) {
+/* Tema elegido en Perfil. Sin atributo, manda el sistema. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Móvil: la columna ocupa toda la pantalla y el fondo exterior desaparece. */
+@media (max-width: 760px) {
   :root {
-    --bg: #181b1a;
-    --surface: #212624;
-    --ink: #eceeea;
-    --muted: #a6aea9;
-    --line: #353c39;
-    --accent: #7cc3ab;
-    --on-accent: #10201b;
-    --focus: #9cc2ff;
-    color-scheme: dark;
+    --backdrop: var(--bg);
   }
 }
 
-/* Móvil: estas medidas sustituyen a las generales hasta 760 px. */
-@media (max-width:760px) {
+@media (prefers-reduced-motion: reduce) {
   :root {
-    --page-gutter: 20px;
+    --t-hover: 0ms;
+    --t-press: 0ms;
+    --t-menu: 0ms;
+    --press-scale: 1;
   }
 }

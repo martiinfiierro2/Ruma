@@ -1,0 +1,211 @@
+/*
+ * ESCÁNER
+ * Cámara a pantalla completa con esquinas de encuadre, disparador, Galería y PDF.
+ * Siempre oscura para que el documento destaque. Parámetros al principio de .escaner.
+ */
+
+.escaner {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --escaner-bg: #141113;
+  --escaner-ink: #efebec;
+  --escaner-muted: #d9cfd4;
+  --escaner-control-bg: #2a2427;
+  --escaner-corner: #e2a3cf;
+  --escaner-beam: #ff6fb2;
+  --escaner-corner-size: 52px;
+  --escaner-corner-width: 6px;
+  --escaner-frame-inset: 28px;
+  --escaner-shutter-size: 76px;
+  --escaner-side-size: 48px;
+  --escaner-hint-size: 15px;
+  --escaner-title-size: 18px;
+  --escaner-label-size: 12px;
+  --escaner-corner-radius: 20px;
+  --escaner-beam-duration: 2400ms;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--escaner-bg);
+  color: var(--escaner-ink);
+  color-scheme: dark;
+}
+
+.escaner-header {
+  display: flex;
+  align-items: center;
+  padding: calc(8px + env(safe-area-inset-top)) 8px 8px;
+}
+
+.escaner-title {
+  flex: 1;
+  font-size: var(--escaner-title-size);
+  text-align: center;
+}
+
+.escaner-spacer {
+  width: var(--tap);
+}
+
+.escaner-header .icon-button[aria-pressed="true"] {
+  background: var(--escaner-control-bg);
+  color: var(--escaner-corner);
+}
+
+.escaner-view {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+  margin: 0 16px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--escaner-control-bg);
+}
+
+.escaner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.escaner-frame {
+  position: absolute;
+  inset: var(--escaner-frame-inset);
+}
+
+.escaner-corner {
+  position: absolute;
+  width: var(--escaner-corner-size);
+  height: var(--escaner-corner-size);
+  border: 0 solid var(--escaner-corner);
+}
+
+.escaner-corner.is-tl {
+  top: 0;
+  left: 0;
+  border-top-width: var(--escaner-corner-width);
+  border-left-width: var(--escaner-corner-width);
+  border-top-left-radius: var(--escaner-corner-radius);
+}
+
+.escaner-corner.is-tr {
+  top: 0;
+  right: 0;
+  border-top-width: var(--escaner-corner-width);
+  border-right-width: var(--escaner-corner-width);
+  border-top-right-radius: var(--escaner-corner-radius);
+}
+
+.escaner-corner.is-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: var(--escaner-corner-width);
+  border-left-width: var(--escaner-corner-width);
+  border-bottom-left-radius: var(--escaner-corner-radius);
+}
+
+.escaner-corner.is-br {
+  right: 0;
+  bottom: 0;
+  border-right-width: var(--escaner-corner-width);
+  border-bottom-width: var(--escaner-corner-width);
+  border-bottom-right-radius: var(--escaner-corner-radius);
+}
+
+/* Haz del escáner: decorativo, recorre el encuadre de arriba abajo. */
+.escaner-line {
+  position: absolute;
+  right: 12px;
+  left: 12px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--escaner-beam);
+  box-shadow: 0 0 18px var(--escaner-beam);
+  animation: escaner-beam var(--escaner-beam-duration) ease-in-out infinite alternate;
+}
+
+.escaner-hint {
+  min-height: 3em;
+  padding: 14px 24px 0;
+  color: var(--escaner-muted);
+  font-size: var(--escaner-hint-size);
+  text-align: center;
+}
+
+.escaner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 12px 24px 24px;
+}
+
+.escaner-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  border: 0;
+  background: transparent;
+  color: var(--escaner-muted);
+  font-size: var(--escaner-label-size);
+}
+
+.escaner-side-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--escaner-side-size);
+  height: var(--escaner-side-size);
+  border-radius: var(--radius-control);
+  background: var(--escaner-control-bg);
+}
+
+.escaner-shutter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--escaner-shutter-size);
+  height: var(--escaner-shutter-size);
+  padding: 0;
+  border: 4px solid var(--escaner-ink);
+  border-radius: 50%;
+  background: transparent;
+  transition: transform var(--t-press) var(--ease-out);
+}
+
+.escaner-shutter span {
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  border-radius: 50%;
+  background: var(--escaner-ink);
+}
+
+.escaner-shutter:active {
+  transform: scale(var(--press-scale));
+}
+
+.escaner-shutter:disabled {
+  opacity: .4;
+}
+
+@keyframes escaner-beam {
+  from {
+    top: 10%;
+  }
+
+  to {
+    top: 88%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escaner-line {
+    top: 50%;
+    animation: none;
+  }
+}
