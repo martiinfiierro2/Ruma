@@ -66,3 +66,11 @@ Marca: paleta ciruela, Inter, Bricolage Grotesque e IBM Plex Mono locales, y log
 **Archivos.** Nuevos: `src/features/resguardos/BarcodeCrop.jsx`, `BarcodeView.jsx`, `barcodeBox.js`. Cambiados: `CajaPage.jsx`, `src/config/states.js` (`barcodeCrop`), `texts.js`, `caja.css`, `README.md`, `docs/CSS.md`.
 
 **Cómo se verificó.** Lint, `check:structure` y build en verde. Sin recorrido de navegador (Martín pidió no hacer pruebas en esta tanda).
+
+## Favicon definitivo · 15/12/2026
+
+**Qué se cambió.** El favicon provisional (tres tickets en verde y beige, fuera de la paleta) pasa a ser el logo «Marco de escaneo» simplificado para 16 y 32 px: esquinas del marco, dos tickets, cabecera, código de barras y haz. Usa los colores de `logo-claro.svg` y `logo-oscuro.svg` y cambia con el tema del sistema.
+
+**Archivos.** `public/favicon.svg`, `README.md`.
+
+**Cómo se verificó.** Captura del SVG en tema claro y oscuro. Sin recorrido de la app.

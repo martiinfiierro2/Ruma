@@ -12,7 +12,7 @@ Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con bus
 
 **Se guarda en el dispositivo**: tickets (con su documento original) y deseos quedan en el navegador (IndexedDB) y sobreviven a recargar. No se sincronizan entre dispositivos: no hay cuentas, backend, notificaciones, OCR ni vigilancia de precios. No se inventan datos de ejemplo.
 
-Pendiente de diseño o de decisión: generar un PDF a partir de la foto (necesita una dependencia), OCR, favicon definitivo (`public/favicon.svg` sigue siendo provisional) y la actualización de `PRODUCT.md` con las decisiones de interfaz.
+Pendiente de diseño o de decisión: generar un PDF a partir de la foto (necesita una dependencia), OCR y la actualización de `PRODUCT.md` con las decisiones de interfaz.
 
 ## Arrancar
 
@@ -69,7 +69,7 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Tema elegido en Perfil | `src/app/useTheme.js` |
 | Estructura y rutas | `src/app/App.jsx` |
 | Estilo de una pantalla o componente | ver la tabla de `docs/CSS.md` |
-| Icono de la pestaña | `public/favicon.svg` (provisional) |
+| Icono de la pestaña (claro y oscuro según el sistema) | `public/favicon.svg` |
 
 Cada hoja de `styles/components/` y `styles/pages/` empieza con un bloque `AJUSTES` con sus parámetros frecuentes. Cambia esos valores antes de tocar las reglas de debajo.
 
