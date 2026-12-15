@@ -4,19 +4,32 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Ruma: cartera de tickets, regalos, devoluciones y lista de deseos.",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "start": "vite",
     "dev": "vite",
+    "start:api": "node --watch backend/servidor.js",
     "build": "vite build",
     "lint": "eslint .",
     "check:structure": "node scripts/check-structure.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:migrar": "node scripts/base-datos.mjs migrar",
+    "db:semilla": "node scripts/base-datos.mjs semilla",
+    "db:produccion": "node scripts/base-datos.mjs produccion",
+    "db:generar-semilla": "node scripts/generar-semilla.mjs",
+    "check:api": "node scripts/base-datos.mjs probar"
   },
   "dependencies": {
+    "bcryptjs": "3.0.3",
+    "express": "5.3.0",
+    "jsonwebtoken": "9.0.3",
+    "pg": "8.23.1",
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "react-router-dom": "7.18.7"
+    "react-router-dom": "7.18.7",
+    "sequelize": "6.37.8"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

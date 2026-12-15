@@ -1,5 +1,29 @@
 # Registro de cambios
 
+## 15/12/2026 · Backend, cuentas y base de datos
+
+**Qué se cambió.** Los datos dejan el navegador y pasan a una cuenta:
+
+- API Express + Sequelize sobre Postgres (Neon): cuentas, tickets con artículos, plazos y documento, deseos con captura.
+- Sesión en cookie HttpOnly, control de origen, límites de uso, validación de archivos por su firma y CSP en `vercel.json`.
+- La API usa el usuario limitado `ruma_app`; solo `main` despliega en Vercel.
+- App: pantalla de acceso, Perfil con cerrar sesión y borrar cuenta, avisos de error al cargar o guardar. Se elimina IndexedDB.
+- Datos de demostración generados (68 tickets con PDF, 28 deseos, 3 cuentas), solo para la rama `dev`.
+- `documentRules.maxSizeMb` baja de 10 a 4 por el límite de Vercel.
+
+**Archivos.**
+
+- Nuevos: `backend/`, `api/index.js`, `database/`, `vercel.json`, `scripts/base-datos.mjs`, `scripts/generar-semilla.mjs`, `src/app/api.js`, `src/features/cuenta/`, `src/components/LoadError.jsx`, `SyncError.jsx`, `styles/components/sync-error.css`, `styles/pages/acceso.css`, `docs/BACKEND.md`.
+- Cambiados: proveedores de tickets y deseos, páginas que guardan, `Perfil.jsx`, `App.jsx`, `src/config/`, `vite.config.js`, `package.json`, README, `docs/CSS.md`, `CLAUDE.md` y `PRODUCT.md`.
+- Eliminado: `src/app/storage.js`.
+
+**Cómo se verificó.**
+
+- `npm run lint`, `npm run check:structure` y `npm run build` en verde.
+- Los 68 PDF de la semilla validados (tablas xref y longitudes) y uno abierto a mano.
+- API sin base: sin sesión 401, ruta desconocida 404, otro origen 403, JSON roto 400.
+- Pendiente: `npm run check:api` y recorrido en navegador contra la rama `dev` de Neon (fase 2).
+
 ## 11/12/2026 · App móvil
 
 **Qué se cambió.** Se sustituyó el esqueleto (inicio con cuatro bloques y una pantalla por área) por la app móvil según los bocetos aprobados:

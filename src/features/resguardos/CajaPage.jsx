@@ -102,8 +102,8 @@ export default function CajaPage() {
       {ticket?.document.kind === "image" && (
         <ImageDocument
           ticket={ticket}
-          onSaveBox={box => updateTicket(ticket.id, { barcode: box })}
-          onRemoveBox={() => updateTicket(ticket.id, { barcode: null })}
+          onSaveBox={box => updateTicket(ticket.id, { barcode: box }).catch(() => {})}
+          onRemoveBox={() => updateTicket(ticket.id, { barcode: null }).catch(() => {})}
         />
       )}
       {ticket?.document.kind === "pdf" && (

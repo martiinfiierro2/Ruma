@@ -13,7 +13,7 @@ export const urgentDays = reminderDefaults.daysBefore[0] ?? 0;
 // Documentos admitidos al guardar un ticket.
 export const documentRules = {
   types: ["image/jpeg", "image/png", "image/webp", "application/pdf"],
-  maxSizeMb: 10, // Tamaño máximo por archivo, en MB.
+  maxSizeMb: 4, // Tamaño máximo por archivo, en MB. Vercel no acepta peticiones de más de 4,5 MB.
 };
 
 // Cámara del escáner.
@@ -86,6 +86,12 @@ export const wishStates = [
   { id: "agotado", label: "Fuera de stock", tone: "urgent" },
   { id: "disponible", label: "Disponible de nuevo", tone: "done" },
   { id: "sin-vigilancia", label: "Sin vigilancia", tone: "none" },
+];
+
+// Pestañas de la pantalla de acceso, en este orden: la primera es la que se ve al abrir.
+export const accountModes = [
+  { id: "acceso", label: "Entrar" },
+  { id: "registro", label: "Crear cuenta" },
 ];
 
 // Apariencia elegible en Perfil.

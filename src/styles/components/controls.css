@@ -31,6 +31,11 @@
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) var(--ease-out);
 }
 
+.button.is-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
 .button.is-primary {
   border-color: var(--accent);
   background: var(--accent);

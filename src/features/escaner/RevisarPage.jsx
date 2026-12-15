@@ -9,7 +9,7 @@ import { routes } from "../../config/navigation";
 import { texts } from "../../config/texts";
 
 // Revisar y guardar: el documento recién escaneado más el formulario. Hasta que haya OCR,
-// los datos se escriben a mano; el documento se guarda tal cual.
+// los datos se escriben a mano; el documento se sube tal cual a la cuenta.
 export default function RevisarPage() {
   const navigate = useNavigate();
   const { draft, addTicket } = useTickets();
@@ -34,11 +34,12 @@ export default function RevisarPage() {
       <TicketForm
         initial={emptyTicketValues()}
         submitLabel={t.save}
-        onSubmit={values => {
-          const id = crypto.randomUUID();
-          addTicket({ id, ...values, document: draft });
-          navigate(routes.ticket(id), { replace: true });
-        }}
+        onSubmit={values =>
+          // Si falla, el aviso común lo explica y el formulario sigue con lo escrito.
+          addTicket({ id: crypto.randomUUID(), ...values, document: draft })
+            .then(id => navigate(routes.ticket(id), { replace: true }))
+            .catch(() => {})
+        }
       />
     </>
   );

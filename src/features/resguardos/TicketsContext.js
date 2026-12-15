@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-// Tickets guardados en el dispositivo y borrador del escáner (TicketsProvider.jsx).
+// Tickets de la cuenta (en el servidor) y borrador del escáner (TicketsProvider.jsx).
 export const TicketsContext = createContext(null);
 
 export function useTickets() {

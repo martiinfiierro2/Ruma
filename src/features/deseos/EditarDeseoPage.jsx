@@ -30,10 +30,11 @@ export default function EditarDeseoPage() {
       <DeseoForm
         initial={{ url, name, store, price, targetPrice, capture }}
         submitLabel={t.saveChanges}
-        onSubmit={values => {
-          updateDeseo(id, values);
-          navigate(routes.deseo(id), { replace: true });
-        }}
+        onSubmit={values =>
+          updateDeseo(id, values)
+            .then(() => navigate(routes.deseo(id), { replace: true }))
+            .catch(() => {})
+        }
       />
     </>
   );

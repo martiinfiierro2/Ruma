@@ -1,0 +1,8 @@
+{
+  "_nota": "Cuentas de ejemplo, solo para la rama dev de Neon. Su contraseña es DEMO_PASSWORD de backend/.env.local; no está en el repositorio. Los datos de cada cuenta los genera scripts/generar-semilla.mjs.",
+  "cuentas": [
+    { "email": "lucia@ruma.test", "nombre": "Lucía (demo)", "tickets": 42, "deseos": 18 },
+    { "email": "pablo@ruma.test", "nombre": "Pablo (demo)", "tickets": 26, "deseos": 10 },
+    { "email": "vacia@ruma.test", "nombre": "Cuenta vacía (demo)", "tickets": 0, "deseos": 0 }
+  ]
+}

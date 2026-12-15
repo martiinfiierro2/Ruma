@@ -6,21 +6,22 @@ Alcance, funciones, modelo de datos y fases: **[PRODUCT.md](./PRODUCT.md)**.
 
 ## Estado actual
 
-**App móvil** en React 19 + Vite 8 + react-router-dom 7. En escritorio se muestra en una columna centrada; la versión de escritorio propia está diseñada pero sin programar.
+**App móvil** en React 19 + Vite 8 + react-router-dom 7, con **API propia** (Express + Sequelize sobre Postgres en Neon). Detalle del backend y su seguridad: **[docs/BACKEND.md](./docs/BACKEND.md)**. En escritorio se muestra en una columna centrada; la versión de escritorio propia está diseñada pero sin programar.
 
-Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock, y el código de barras marcado sobre la foto y ampliado), Lista de deseos (añadir con enlace, precio, tu precio y captura; ver, editar y eliminar), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
+Funciona: cuentas (crear, entrar, salir y borrar), Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock, y el código de barras marcado sobre la foto y ampliado), Lista de deseos (añadir con enlace, precio, tu precio y captura; ver, editar y eliminar), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
 
-**Se guarda en el dispositivo**: tickets (con su documento original) y deseos quedan en el navegador (IndexedDB) y sobreviven a recargar. No se sincronizan entre dispositivos: no hay cuentas, backend, notificaciones, OCR ni vigilancia de precios. No se inventan datos de ejemplo.
+**Se guarda en tu cuenta**: tickets, documentos originales, deseos y capturas viven en Postgres y se ven desde cualquier dispositivo. Aún no hay notificaciones, OCR ni vigilancia de precios. Los datos de ejemplo existen solo en la base de desarrollo y van marcados como demostración.
 
 Pendiente de diseño o de decisión: generar un PDF a partir de la foto (necesita una dependencia), OCR y la forma de la versión de escritorio.
 
 ## Arrancar
 
-Requisitos: Node.js 22.12 o posterior y npm.
+Requisitos: Node.js 22.12 o posterior, npm y un `backend/.env.local` copiado de `backend/.env.example` con las conexiones a Neon.
 
 ```powershell
 npm ci
-npm start
+npm run start:api   # API en 127.0.0.1:3046
+npm start           # web; pasa /api a la API
 ```
 
 Abrir **http://127.0.0.1:5176**. El puerto es fijo y distinto de Portafolio (5174) y Proyecta (5175).
@@ -31,7 +32,10 @@ Comprobaciones antes de dar un cambio por terminado:
 npm run lint
 npm run check:structure   # carpetas permitidas, imports rotos y archivos sin usar
 npm run build
+npm run check:api         # pruebas de la API en una base temporal
 ```
+
+Base de datos (`db:migrar`, `db:semilla`, `db:produccion`): ver [docs/BACKEND.md](./docs/BACKEND.md). Escriben en Neon: confirmar antes.
 
 ## Dónde retocar
 
@@ -52,7 +56,11 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Cálculo de plazos, estado y orden | `src/features/resguardos/deadlines.js` |
 | Formato de fechas e importes | `src/features/resguardos/format.js` |
 | Tickets guardados (añadir, editar, eliminar, borrador) | `src/features/resguardos/TicketsProvider.jsx` |
-| Base del dispositivo (nombre, versión, almacenes) | `src/config/storage.js`; acceso en `src/app/storage.js` |
+| Llamadas a la API y aviso de sesión caducada | `src/app/api.js` |
+| Sesión de la app (entrar, crear cuenta, salir, borrar) | `src/features/cuenta/CuentaProvider.jsx`; pantalla en `AccesoPage.jsx` |
+| Aviso de cambio no guardado y error de carga | `src/components/SyncError.jsx`, `LoadError.jsx` |
+| API, base de datos, límites, permisos y datos de demostración | ver la tabla de `docs/BACKEND.md` |
+| Cabeceras, CSP y ramas que despliegan en Vercel | `vercel.json` |
 | Descargar y enviar el documento | `src/features/resguardos/documentFile.js` |
 | Formulario de ticket y sus valores iniciales | `src/features/resguardos/TicketForm.jsx`, `ticketValues.js` |
 | Pantallas de Resguardos, Ticket, Editar, Caja | `src/features/resguardos/*Page.jsx` |
@@ -66,7 +74,7 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Pantallas de Lista de deseos, Deseo, Nuevo, Editar | `src/features/deseos/*Page.jsx` |
 | Menú ⋯ de Ticket y Deseo | `src/components/OptionsMenu.jsx` |
 | Biblioteca, Avisos, Perfil, pantalla inexistente | `src/pages/` |
-| Tema elegido en Perfil (se guarda en localStorage) | `src/app/useTheme.js`; clave en `src/config/storage.js` (`themeKey`) |
+| Tema elegido en Perfil (lo único que se guarda en el navegador) | `src/app/useTheme.js`; clave en `src/config/storage.js` (`themeKey`) |
 | Estructura y rutas | `src/app/App.jsx` |
 | Estilo de una pantalla o componente | ver la tabla de `docs/CSS.md` |
 | Icono de la pestaña (claro y oscuro según el sistema) | `public/favicon.svg` |
@@ -78,13 +86,14 @@ Cada hoja de `styles/components/` y `styles/pages/` empieza con un bloque `AJUST
 ```text
 src/
   main.jsx               Arranque y router
-  app/                   App.jsx (estructura y rutas), useTheme.js (tema de Perfil) y storage.js (IndexedDB)
+  app/                   App.jsx (estructura y rutas), useTheme.js (tema de Perfil) y api.js (llamadas a la API)
   pages/                 Pantallas sin lógica propia: Biblioteca, Avisos, Perfil, NotFound
   components/            Piezas compartidas: cabeceras, barra inferior, logo, iconos, etiquetas, selectores, estado vacío
   features/
-    resguardos/          Tickets guardados en el dispositivo, plazos y estado, lista, ticket, formulario, editar, caja
+    cuenta/              Sesión y pantalla de acceso
+    resguardos/          Tickets guardados en la cuenta, plazos y estado, lista, ticket, formulario, editar, caja
     escaner/             Cámara, validación de archivos, escáner y Revisar y guardar
-    deseos/              Deseos guardados en el dispositivo, lista, ficha, formulario, nuevo y editar
+    deseos/              Deseos guardados en la cuenta, lista, ficha, formulario, nuevo y editar
   config/                navigation.js, states.js, texts.js: rutas, reglas del dominio y textos, comentados
   assets/
     brand/               Logo claro y oscuro
@@ -97,8 +106,18 @@ src/
     components/          Una hoja por componente compartido
     pages/               Una hoja por pantalla, con su móvil y movimiento reducido
 public/                  Archivos servidos tal cual
-scripts/                 Auditoría de estructura
-docs/                    Guías de retoque (CSS.md) y registro de cambios (CAMBIOS.md)
+backend/
+  app.js, servidor.js    API Express y arranque local
+  config/                ajustes.js, limites.js, entorno.js
+  base/, modelos/        Conexión y tablas (Sequelize)
+  middleware/            Sesión, cabeceras, origen y límites de uso
+  rutas/                 cuenta, tickets y deseos
+  servicios/             Formato de datos y validación de archivos
+  pruebas/               Pruebas de la API (node:test)
+api/index.js             Función de Vercel que sirve la API
+database/                migraciones/, semilla.sql y cuentas-demo.json
+scripts/                 Auditoría de estructura, base-datos.mjs y generar-semilla.mjs
+docs/                    CSS.md, BACKEND.md y registro de cambios (CAMBIOS.md)
 ```
 
 `scripts/check-structure.mjs` rechaza carpetas de `src/` que no estén en esa lista, imports rotos y archivos que nadie importa.

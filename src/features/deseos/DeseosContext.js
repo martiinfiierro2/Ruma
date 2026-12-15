@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-// Deseos guardados en el dispositivo (DeseosProvider.jsx).
+// Deseos de la cuenta, guardados en el servidor (DeseosProvider.jsx).
 export const DeseosContext = createContext(null);
 
 export function useDeseos() {

@@ -54,7 +54,7 @@ Tomadas sobre los bocetos. Sustituyen a lo que decía antes este documento sobre
 
 1. **Interfaz:** estructura, navegación y estados vacíos. Hecha.
 2. **Registro manual:** tickets, artículos, documentos, plazos con origen, Enseñar en caja y lista de deseos, guardados en el dispositivo. Hecha (sin cuentas ni sincronización).
-3. **Backend y almacenamiento privado:** cuentas, documentos privados, historial y búsqueda. Stack pendiente de decidir.
+3. **Backend y almacenamiento privado:** cuentas, tickets, documentos y deseos en Postgres (Neon) con API Express. Hecha la base; pendientes historial de cambios y búsqueda en el servidor.
 4. **Procesos en segundo plano:** notificaciones de plazos.
 5. **Lista de deseos con vigilancia** de precio y disponibilidad, y sus notificaciones.
 6. **Lectura automática (OCR)** de tickets, siempre revisable.

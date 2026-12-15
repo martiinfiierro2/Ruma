@@ -1,0 +1,24 @@
+/*
+ * AVISO DE ERROR
+ * Un cambio que no llegó al servidor (SyncError). Va arriba del contenido y se cierra a mano.
+ * Parámetros al principio de .sync-error.
+ */
+
+.sync-error {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --sync-error-size: 14px;
+  --sync-error-padding: 4px 4px 4px 14px;
+  --sync-error-gap: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: var(--sync-error-gap);
+  padding: var(--sync-error-padding);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--danger);
+  font-size: var(--sync-error-size);
+}

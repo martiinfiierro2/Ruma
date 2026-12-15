@@ -31,10 +31,11 @@ export default function EditarTicketPage() {
       <TicketForm
         initial={{ type, store, date, total, articles, deadlines }}
         submitLabel={t.saveChanges}
-        onSubmit={values => {
-          updateTicket(id, values);
-          navigate(routes.ticket(id), { replace: true });
-        }}
+        onSubmit={values =>
+          updateTicket(id, values)
+            .then(() => navigate(routes.ticket(id), { replace: true }))
+            .catch(() => {})
+        }
       />
     </>
   );

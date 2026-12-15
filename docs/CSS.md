@@ -13,7 +13,7 @@ La app es móvil: en pantallas de más de **760 px** se muestra en una columna c
 | Reset, títulos, controles nativos, foco, `.mono`, enlace de salto | [base.css](../src/styles/base.css) |
 | Columna de la app, márgenes del contenido, títulos de página | [layout.css](../src/styles/layout.css) |
 | Logo y palabra «ruma» | [logo.css](../src/styles/components/logo.css) |
-| Botones, botón de icono, «+ Añadir», barra de acciones y tarjetas | [controls.css](../src/styles/components/controls.css) |
+| Botones (también `.button.is-danger`, en `--danger`), botón de icono, «+ Añadir», barra de acciones y tarjetas | [controls.css](../src/styles/components/controls.css) |
 | Campos de formulario y buscador | [fields.css](../src/styles/components/fields.css) |
 | Cabecera con logo y campana | [app-header.css](../src/styles/components/app-header.css) |
 | Barra superior (volver, título, acciones) | [top-bar.css](../src/styles/components/top-bar.css) |
@@ -21,6 +21,7 @@ La app es móvil: en pantallas de más de **760 px** se muestra en una columna c
 | Etiquetas de estado | [state-tag.css](../src/styles/components/state-tag.css) |
 | Selector segmentado | [segmented.css](../src/styles/components/segmented.css) |
 | Filtros en chips | [chip-row.css](../src/styles/components/chip-row.css) |
+| Aviso de cambio no guardado | [sync-error.css](../src/styles/components/sync-error.css) |
 | Mensaje de listas vacías | [empty-state.css](../src/styles/components/empty-state.css) |
 | Menú ⋯ de Ticket y Deseo | [options-menu.css](../src/styles/components/options-menu.css) |
 | Biblioteca (tarjetas de Resguardos y Lista de deseos) | [biblioteca.css](../src/styles/pages/biblioteca.css) |
@@ -30,7 +31,8 @@ La app es móvil: en pantallas de más de **760 px** se muestra en una columna c
 | Enseñar en caja | [caja.css](../src/styles/pages/caja.css) |
 | Lista de deseos, ficha de un deseo, captura del formulario | [deseos.css](../src/styles/pages/deseos.css) |
 | Escáner (cámara) | [escaner.css](../src/styles/pages/escaner.css) |
-| Perfil | [perfil.css](../src/styles/pages/perfil.css) |
+| Entrar o crear cuenta | [acceso.css](../src/styles/pages/acceso.css) |
+| Perfil (también cuenta, cerrar sesión y borrar cuenta) | [perfil.css](../src/styles/pages/perfil.css) |
 
 ## Variables generales (`tokens.css`)
 
@@ -110,6 +112,8 @@ Qué tono lleva cada estado se decide en `src/config/states.js` (`tone`). Con `p
 | `state-tag.css` | `--state-tag-size`, `--state-tag-padding` | `12px`, `4px 9px` | Texto y relleno de las etiquetas |
 | `segmented.css` | `--segmented-padding`, `--segmented-size` | `4px`, `14px` | Relleno del selector y texto de las opciones |
 | `chip-row.css` | `--chip-size`, `--chip-padding`, `--chip-gap` | `14px`, `14px`, `8px` | Texto, relleno y separación de los filtros |
+| `sync-error.css` | `--sync-error-size`, `--sync-error-padding` | `14px`, `4px 4px 4px 14px` | Texto y relleno del aviso |
+| | `--sync-error-gap` | `12px` | Espacio bajo el aviso |
 | `empty-state.css` | `--empty-padding` | `24px 20px` | Relleno del mensaje |
 | | `--empty-title-size`, `--empty-text-size` | `16px`, `14px` | Mensaje y detalle |
 | `options-menu.css` | `--options-menu-width`, `--options-menu-offset` | `220px`, `4px` | Ancho del menú ⋯ y distancia al botón |
@@ -151,7 +155,9 @@ Qué tono lleva cada estado se decide en `src/config/states.js` (`tone`). Con `p
 | | `--escaner-shutter-size`, `--escaner-side-size` | `76px`, `48px` | Disparador y botones Galería / PDF |
 | | `--escaner-title-size`, `--escaner-hint-size`, `--escaner-label-size` | `18px`, `15px`, `12px` | Título, indicación y etiquetas |
 | | `--escaner-beam-duration` | `2400ms` | Recorrido del haz (sin animación con movimiento reducido) |
-| `perfil.css` | `--profile-gap`, `--profile-text-size` | `12px`, `14px` | Separación entre tarjetas y texto |
+| `acceso.css` | `--acceso-gap`, `--acceso-top` | `14px`, `48px` | Separación entre bloques y espacio sobre el logo |
+| | `--acceso-title-size`, `--acceso-text-size` | `26px`, `14px` | Título y texto (explicación y errores) |
+| `perfil.css` | `--profile-gap`, `--profile-text-size` | `12px`, `14px` | Separación entre tarjetas y texto (también nombre, correo y errores de la cuenta) |
 
 ## Antes de añadir otra regla
 

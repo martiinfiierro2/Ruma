@@ -1,6 +1,26 @@
 // Textos de cada pantalla. Cambiar un título o un mensaje se hace aquí.
 
 export const texts = {
+  api: {
+    failed: "No se ha podido completar. Vuelve a probar en un momento.",
+    offline: "Sin conexión con Ruma. Revisa tu conexión y vuelve a probar.",
+    loadFailed: "No se ha podido conectar con Ruma.",
+    loadFailedText: "Tus tickets y deseos están guardados en tu cuenta. Revisa la conexión y vuelve a intentarlo.",
+    retry: "Volver a intentarlo",
+    close: "Cerrar aviso",
+  },
+  acceso: {
+    loginTitle: "Entra en tu cuenta",
+    registerTitle: "Crea tu cuenta",
+    intro: "Tus tickets, documentos y deseos se guardan en tu cuenta y solo los ves tú.",
+    mode: "Entrar o crear cuenta",
+    name: "Nombre",
+    email: "Correo",
+    password: "Contraseña",
+    passwordHint: "Al menos 8 caracteres.",
+    login: "Entrar",
+    register: "Crear cuenta",
+  },
   app: {
     skip: "Saltar al contenido",
     notFound: "Esta pantalla no existe.",
@@ -162,7 +182,13 @@ export const texts = {
     reminders: "Recordatorios de plazos",
     remindersValue: days => (days.length ? `${days.join(" y ")} días antes` : "Desactivados"),
     account: "Cuenta",
-    accountText: "Las cuentas llegarán con el almacenamiento privado. Por ahora, lo que guardas se queda en este dispositivo y no se sincroniza.",
-    accountMemory: "Este navegador no permite guardar datos: lo que añadas se perderá al cerrar la app.",
+    accountText: "Tus tickets, documentos y deseos se guardan en tu cuenta y solo los ves tú.",
+    demoAccount: "Es una cuenta de demostración: sus tickets y deseos son inventados.",
+    logout: "Cerrar sesión",
+    deleteAccount: "Borrar cuenta",
+    deleteText: "Se borran la cuenta, todos sus tickets con sus documentos y todos sus deseos. No se puede deshacer.",
+    password: "Escribe tu contraseña para confirmar",
+    deleteForever: "Borrar cuenta y datos",
+    deleteConfirm: "¿Borrar la cuenta y todos sus datos? No se puede deshacer.",
   },
 };

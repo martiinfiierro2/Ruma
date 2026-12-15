@@ -1,6 +1,7 @@
 /*
  * PERFIL
- * Apariencia, recordatorios y cuenta. Parámetros al principio de .profile-section.
+ * Apariencia, recordatorios y cuenta (quién eres, cerrar sesión y borrar la cuenta).
+ * Parámetros al principio de .profile-section.
  */
 
 .profile-section {
@@ -21,5 +22,33 @@
 
 .profile-text {
   color: var(--muted);
+  font-size: var(--profile-text-size);
+}
+
+.profile-user {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--profile-text-size);
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-actions .button {
+  flex: 1;
+}
+
+.profile-delete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--profile-gap);
+}
+
+.profile-error {
+  color: var(--danger);
   font-size: var(--profile-text-size);
 }

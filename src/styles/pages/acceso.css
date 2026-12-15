@@ -1,0 +1,39 @@
+/*
+ * ACCESO
+ * Entrar o crear cuenta: logo, título, explicación y formulario. Es lo único que se ve sin sesión.
+ * Parámetros al principio de .acceso.
+ */
+
+.acceso {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --acceso-gap: 14px;
+  --acceso-top: 48px;
+  --acceso-title-size: 26px;
+  --acceso-text-size: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--acceso-gap);
+  padding-top: var(--acceso-top);
+}
+
+.acceso-title {
+  font-size: var(--acceso-title-size);
+  line-height: 1.15;
+}
+
+.acceso-intro {
+  color: var(--muted);
+  font-size: var(--acceso-text-size);
+}
+
+.acceso-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acceso-error {
+  color: var(--danger);
+  font-size: var(--acceso-text-size);
+}

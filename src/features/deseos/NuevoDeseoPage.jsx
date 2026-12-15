@@ -17,7 +17,11 @@ export default function NuevoDeseoPage() {
       <DeseoForm
         initial={emptyDeseo()}
         submitLabel={t.save}
-        onSubmit={values => navigate(routes.deseo(addDeseo(values)), { replace: true })}
+        onSubmit={values =>
+          addDeseo(values)
+            .then(id => navigate(routes.deseo(id), { replace: true }))
+            .catch(() => {})
+        }
       />
     </>
   );

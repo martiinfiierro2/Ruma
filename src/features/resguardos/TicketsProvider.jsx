@@ -1,44 +1,48 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TicketsContext } from "./TicketsContext";
-import { readAll, removeItem, saveItem } from "../../app/storage";
-import { storageSettings } from "../../config/storage";
+import LoadError from "../../components/LoadError";
+import { request, upload } from "../../app/api";
 
-const store = storageSettings.stores.tickets;
-
-// La URL del documento solo vale mientras la página está abierta: no se guarda y se crea al cargar.
-const toStored = ({ document, ...ticket }) => ({ ...ticket, document: { ...document, url: undefined } });
-const withUrl = ticket => ({ ...ticket, document: { ...ticket.document, url: URL.createObjectURL(ticket.document.file) } });
 const newestFirst = (a, b) => (b.savedAt ?? 0) - (a.savedAt ?? 0);
 
-// Ticket: { id, type, store, date, total, articles[], deadlines[], savedAt, document: { file, url, name, kind, mime } }.
-// Se guardan en el dispositivo (IndexedDB). `storage`: "loading", "device" o "memory" si el navegador no deja guardar.
+// Ticket (forma de la API): { id, type, store, date, total, articles[], deadlines[], barcode, savedAt,
+// document: { url, name, kind, mime } }. Se guardan en el servidor, en la cuenta con sesión abierta.
+// La URL del documento es la de la API (/api/tickets/:id/documento): el navegador la pide con la cookie.
 export default function TicketsProvider({ children }) {
   const [tickets, setTickets] = useState([]);
   const [draft, setDraftState] = useState(null);
-  const [storage, setStorage] = useState("loading");
+  const [status, setStatus] = useState("loading");
+  const [problem, setProblem] = useState("");
   const current = useRef(tickets);
 
   useEffect(() => {
     current.current = tickets;
   }, [tickets]);
 
-  useEffect(() => {
-    let alive = true;
-    readAll(store)
-      .then(saved => {
-        const loaded = saved.map(withUrl).sort(newestFirst);
-        if (!alive) return loaded.forEach(ticket => URL.revokeObjectURL(ticket.document.url));
-        setTickets(loaded);
-        setStorage("device");
+  // Pide la lista. El estado solo cambia al llegar la respuesta; «cargando» lo pone el reintento.
+  const load = useCallback(() => {
+    request("/tickets")
+      .then(data => {
+        setTickets(data.tickets.sort(newestFirst));
+        setStatus("ready");
       })
-      .catch(() => alive && setStorage("memory"));
-    return () => {
-      alive = false;
-    };
+      .catch(() => setStatus("failed"));
   }, []);
 
-  // Si una escritura falla, la app sigue en memoria y Perfil lo indica.
-  const persist = useCallback(promise => promise.catch(() => setStorage("memory")), []);
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const retry = () => {
+    setStatus("loading");
+    load();
+  };
+
+  // Un fallo se enseña en el aviso común (SyncError) y se devuelve a quien llamó, que decide si navegar.
+  const report = useCallback(error => {
+    setProblem(error.message);
+    throw error;
+  }, []);
 
   // Borrador = documento recién capturado o subido, pendiente de revisar y guardar.
   const setDraft = useCallback(next => {
@@ -48,35 +52,56 @@ export default function TicketsProvider({ children }) {
     });
   }, []);
 
-  const addTicket = useCallback(ticket => {
-    const saved = { ...ticket, savedAt: Date.now() };
-    setTickets(list => [saved, ...list]);
-    // El documento pasa al ticket: se suelta el borrador sin liberar su URL.
-    setDraftState(null);
-    persist(saveItem(store, toStored(saved)));
-  }, [persist]);
+  // Primero los datos y después el documento. Si el documento no llega, el ticket se borra:
+  // un ticket sin su documento original no debe quedar a medias.
+  const addTicket = useCallback(async ({ document, ...values }) => {
+    try {
+      await request("/tickets", { method: "POST", body: values });
+      const named = new File([document.file], document.name, { type: document.mime });
+      const { ticket } = await upload(`/tickets/${values.id}/documento`, named).catch(async error => {
+        await request(`/tickets/${values.id}`, { method: "DELETE" }).catch(() => {});
+        throw error;
+      });
+      setTickets(list => [ticket, ...list]);
+      setDraft(null);
+      return ticket.id;
+    } catch (error) {
+      return report(error);
+    }
+  }, [report, setDraft]);
 
-  const updateTicket = useCallback((id, changes) => {
+  // La API sustituye el ticket entero: se envía el actual con los cambios encima.
+  const updateTicket = useCallback(async (id, changes) => {
     const previous = current.current.find(ticket => ticket.id === id);
-    if (!previous) return;
-    const updated = { ...previous, ...changes };
-    setTickets(list => list.map(ticket => (ticket.id === id ? updated : ticket)));
-    persist(saveItem(store, toStored(updated)));
-  }, [persist]);
+    if (!previous) return null;
+    try {
+      const { ticket } = await request(`/tickets/${id}`, { method: "PUT", body: { ...previous, ...changes } });
+      setTickets(list => list.map(item => (item.id === id ? ticket : item)));
+      return ticket;
+    } catch (error) {
+      return report(error);
+    }
+  }, [report]);
 
-  const removeTicket = useCallback(id => {
-    const ticket = current.current.find(item => item.id === id);
-    if (ticket) URL.revokeObjectURL(ticket.document.url);
-    setTickets(list => list.filter(item => item.id !== id));
-    persist(removeItem(store, id));
-  }, [persist]);
+  const removeTicket = useCallback(async id => {
+    try {
+      await request(`/tickets/${id}`, { method: "DELETE" });
+      setTickets(list => list.filter(item => item.id !== id));
+    } catch (error) {
+      // Quien borra ya ha salido de la ficha: solo se avisa.
+      setProblem(error.message);
+    }
+  }, []);
+
+  const clearProblem = useCallback(() => setProblem(""), []);
 
   const value = useMemo(
-    () => ({ tickets, draft, storage, setDraft, addTicket, updateTicket, removeTicket }),
-    [tickets, draft, storage, setDraft, addTicket, updateTicket, removeTicket],
+    () => ({ tickets, draft, problem, clearProblem, setDraft, addTicket, updateTicket, removeTicket }),
+    [tickets, draft, problem, clearProblem, setDraft, addTicket, updateTicket, removeTicket],
   );
 
-  // Hasta leer el dispositivo no se pinta nada: así un enlace directo a un ticket no muestra «no existe».
-  if (storage === "loading") return null;
+  if (status === "failed") return <LoadError onRetry={retry} />;
+  // Hasta tener la lista no se pinta nada: así un enlace directo a un ticket no muestra «no existe».
+  if (status === "loading") return null;
   return <TicketsContext value={value}>{children}</TicketsContext>;
 }
