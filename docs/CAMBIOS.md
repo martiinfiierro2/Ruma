@@ -41,3 +41,12 @@ Marca: paleta ciruela, Inter, Bricolage Grotesque e IBM Plex Mono locales, y log
   9. Cambia el tema desde Perfil.
   10. Elimina el ticket.
 - Sin errores de consola ni desbordamiento horizontal.
+
+
+## Guardado en el dispositivo · 15/12/2026
+
+**Qué se cambió.** Los tickets dejan de vivir solo en memoria: se guardan en IndexedDB con su documento original (Blob) y se recuperan al abrir la app. La URL del documento se crea al cargar y no se guarda. Si el navegador no deja guardar, la app sigue en memoria y Perfil lo avisa. No es el almacenamiento privado con cuentas de PRODUCT.md: no hay backend ni sincronización.
+
+**Archivos.** Nuevos: `src/config/storage.js`, `src/app/storage.js`. Cambiados: `TicketsProvider.jsx`, `TicketsContext.js`, `Perfil.jsx`, `texts.js`, `README.md`.
+
+**Cómo se verificó.** Lint, `check:structure` y build en verde. Sin recorrido de navegador (Martín pidió no hacer pruebas en esta tanda).

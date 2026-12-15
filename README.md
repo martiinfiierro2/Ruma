@@ -10,7 +10,7 @@ Alcance, funciones, modelo de datos y fases: **[PRODUCT.md](./PRODUCT.md)**.
 
 Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
 
-**Todavía no se guarda nada**: los tickets viven en memoria y se pierden al recargar. No hay cuentas, backend, notificaciones, OCR ni vigilancia de precios; no se inventan datos de ejemplo.
+**Se guarda en el dispositivo**: tickets (con su documento original) y deseos quedan en el navegador (IndexedDB) y sobreviven a recargar. No se sincronizan entre dispositivos: no hay cuentas, backend, notificaciones, OCR ni vigilancia de precios. No se inventan datos de ejemplo.
 
 Pendiente de diseño o de decisión: añadir y ver un deseo, recorte del código de barras de la foto, generar un PDF a partir de la foto (necesita una dependencia), OCR, favicon definitivo (`public/favicon.svg` sigue siendo provisional) y la actualización de `PRODUCT.md` con las decisiones de interfaz.
 
@@ -51,7 +51,8 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Resolución y calidad de la foto de la cámara | `cameraSettings` en `src/config/states.js` |
 | Cálculo de plazos, estado y orden | `src/features/resguardos/deadlines.js` |
 | Formato de fechas e importes | `src/features/resguardos/format.js` |
-| Tickets en memoria (añadir, editar, eliminar, borrador) | `src/features/resguardos/TicketsProvider.jsx` |
+| Tickets guardados (añadir, editar, eliminar, borrador) | `src/features/resguardos/TicketsProvider.jsx` |
+| Base del dispositivo (nombre, versión, almacenes) | `src/config/storage.js`; acceso en `src/app/storage.js` |
 | Descargar y enviar el documento | `src/features/resguardos/documentFile.js` |
 | Formulario de ticket y sus valores iniciales | `src/features/resguardos/TicketForm.jsx`, `ticketValues.js` |
 | Pantallas de Resguardos, Ticket, Editar, Caja | `src/features/resguardos/*Page.jsx` |
@@ -71,11 +72,11 @@ Cada hoja de `styles/components/` y `styles/pages/` empieza con un bloque `AJUST
 ```text
 src/
   main.jsx               Arranque y router
-  app/                   App.jsx (estructura y rutas) y useTheme.js (tema de Perfil)
+  app/                   App.jsx (estructura y rutas), useTheme.js (tema de Perfil) y storage.js (IndexedDB)
   pages/                 Pantallas sin lógica propia: Biblioteca, Avisos, Perfil, NotFound
   components/            Piezas compartidas: cabeceras, barra inferior, logo, iconos, etiquetas, selectores, estado vacío
   features/
-    resguardos/          Tickets en memoria, plazos y estado, lista, ticket, formulario, editar, caja
+    resguardos/          Tickets guardados en el dispositivo, plazos y estado, lista, ticket, formulario, editar, caja
     escaner/             Cámara, validación de archivos, escáner y Revisar y guardar
     deseos/              Lista de deseos
   config/                navigation.js, states.js, texts.js: rutas, reglas del dominio y textos, comentados
