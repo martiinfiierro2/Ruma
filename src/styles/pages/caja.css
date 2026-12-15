@@ -1,7 +1,8 @@
 /*
  * ENSEÑAR EN CAJA
  * Documento original a pantalla completa sobre blanco, en cualquier tema, para que el lector
- * de la caja lo lea bien. Parámetros al principio de .caja.
+ * de la caja lo lea bien. Incluye el código de barras ampliado y el recuadro para marcarlo.
+ * Parámetros al principio de .caja.
  */
 
 .caja {
@@ -12,6 +13,10 @@
   --caja-padding: 16px;
   --caja-title-size: 18px;
   --caja-note-size: 13px;
+  --caja-switch-size: 14px;
+  --caja-crop-line: #ff6fb2;
+  --caja-crop-line-width: 3px;
+  --caja-crop-shade: rgba(20, 17, 19, .55);
 
   display: flex;
   flex: 1;
@@ -44,6 +49,96 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-small);
+}
+
+.caja-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--caja-muted);
+  border-radius: var(--radius-control);
+}
+
+.caja-switch button {
+  flex: 1;
+  min-height: var(--tap);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--caja-ink);
+  font-size: var(--caja-switch-size);
+  font-weight: 600;
+}
+
+.caja-switch button[aria-pressed="true"] {
+  background: var(--caja-ink);
+  color: var(--caja-bg);
+}
+
+/* Código ampliado: la foto se escala y desplaza dentro de una caja con la proporción del recuadro. */
+.barcode-view {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius-small);
+  visibility: hidden;
+}
+
+.barcode-view.is-ready {
+  visibility: visible;
+}
+
+.barcode-view img {
+  position: absolute;
+  max-width: none;
+}
+
+.barcode-crop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--caja-padding);
+}
+
+.barcode-crop-area {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  touch-action: none;
+  user-select: none;
+}
+
+.barcode-crop-area img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* La sombra enorme oscurece todo lo que queda fuera del recuadro. */
+.barcode-crop-box {
+  position: absolute;
+  outline: var(--caja-crop-line-width) solid var(--caja-crop-line);
+  box-shadow: 0 0 0 100vmax var(--caja-crop-shade);
+}
+
+.barcode-crop-box:focus-visible {
+  outline-style: dashed;
+}
+
+.caja-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.caja-actions .button {
+  flex: 1;
+}
+
+.caja .button {
+  border-color: var(--caja-muted);
+  background: var(--caja-bg);
+  color: var(--caja-ink);
 }
 
 .caja-pdf {

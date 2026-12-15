@@ -58,3 +58,11 @@ Marca: paleta ciruela, Inter, Bricolage Grotesque e IBM Plex Mono locales, y log
 **Archivos.** Nuevos: `src/features/deseos/` (`DeseosProvider.jsx`, `DeseosContext.js`, `wishValues.js`, `DeseoForm.jsx`, `WishRow.jsx`, `WishThumb.jsx`, `DeseoPage.jsx`, `NuevoDeseoPage.jsx`, `EditarDeseoPage.jsx`), `src/components/OptionsMenu.jsx`, `src/styles/components/options-menu.css`, `src/styles/pages/deseos.css`. Cambiados: `DeseosPage.jsx`, `TicketPage.jsx`, `App.jsx`, `Biblioteca.jsx`, `navigation.js`, `texts.js`, `ticket.css`, `ticket-form.css`, `index.css`, `README.md`, `docs/CSS.md`. Eliminado: `TicketMenu.jsx`.
 
 **Cómo se verificó.** Lint, `check:structure` y build en verde. Sin recorrido de navegador (Martín pidió no hacer pruebas en esta tanda).
+
+## Código de barras en Enseñar en caja · 15/12/2026
+
+**Qué se cambió.** En Enseñar en caja, con un ticket en foto, se puede marcar el código de barras arrastrando un recuadro sobre la foto (o con flechas y Mayús + flechas). Se guarda solo el recuadro con el ticket; la foto no se modifica. Después la pantalla enseña el código ampliado a todo el ancho y deja cambiar a «Ticket entero», volver a marcar o quitar el recorte. Los PDF no cambian.
+
+**Archivos.** Nuevos: `src/features/resguardos/BarcodeCrop.jsx`, `BarcodeView.jsx`, `barcodeBox.js`. Cambiados: `CajaPage.jsx`, `src/config/states.js` (`barcodeCrop`), `texts.js`, `caja.css`, `README.md`, `docs/CSS.md`.
+
+**Cómo se verificó.** Lint, `check:structure` y build en verde. Sin recorrido de navegador (Martín pidió no hacer pruebas en esta tanda).

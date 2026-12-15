@@ -23,6 +23,13 @@ export const cameraSettings = {
   photoQuality: 0.92, // Calidad JPEG de la foto: 0–1. Más alto, más nítido y más pesado.
 };
 
+// Recuadro del código de barras en Enseñar en caja. Valores en fracciones de la foto (0–1).
+export const barcodeCrop = {
+  defaultBox: { x: 0.1, y: 0.6, w: 0.8, h: 0.2 }, // Recuadro inicial al marcar: abajo, donde suele ir el código.
+  minSize: 0.05, // Ancho y alto mínimos; un arrastre más pequeño se descarta.
+  keyStep: 0.01, // Cuánto mueve o redimensiona cada pulsación de flecha.
+};
+
 // Tipo de documento: cambia el formulario de alta (un ticket regalo no lleva importes).
 export const documentTypes = [
   { id: "ticket", label: "Ticket", amounts: true },
