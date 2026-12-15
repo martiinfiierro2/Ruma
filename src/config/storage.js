@@ -8,4 +8,5 @@ export const storageSettings = {
     tickets: "tickets", // Tickets con su documento original (Blob) y sus plazos.
     deseos: "deseos", // Productos de la lista de deseos, con su captura opcional.
   },
+  themeKey: "ruma-tema", // Clave de localStorage con el tema elegido en Perfil.
 };
