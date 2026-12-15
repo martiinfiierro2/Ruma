@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import Icon from "../components/Icon";
 import { useTickets } from "../features/resguardos/TicketsContext";
+import { useDeseos } from "../features/deseos/DeseosContext";
 import { shelves } from "../config/navigation";
 import { texts } from "../config/texts";
 
@@ -9,8 +10,8 @@ import { texts } from "../config/texts";
 // Vacía, cada apartado muestra 0; no hay pantalla de bienvenida ni recomendaciones.
 export default function Biblioteca() {
   const { tickets } = useTickets();
-  // La lista de deseos aún no guarda productos (llega con la vigilancia de precios).
-  const counts = { resguardos: tickets.length, deseos: 0 };
+  const { deseos } = useDeseos();
+  const counts = { resguardos: tickets.length, deseos: deseos.length };
 
   return (
     <>

@@ -1,6 +1,7 @@
 /*
  * FORMULARIO DE TICKET
  * Revisar y guardar (tras escanear) y Editar ticket: secciones, artículos, plazos y errores.
+ * El formulario de deseos (DeseoForm) reutiliza estas secciones, ayudas y errores.
  * Parámetros al principio de .ticket-form.
  */
 

@@ -50,3 +50,11 @@ Marca: paleta ciruela, Inter, Bricolage Grotesque e IBM Plex Mono locales, y log
 **Archivos.** Nuevos: `src/config/storage.js`, `src/app/storage.js`. Cambiados: `TicketsProvider.jsx`, `TicketsContext.js`, `Perfil.jsx`, `texts.js`, `README.md`.
 
 **Cómo se verificó.** Lint, `check:structure` y build en verde. Sin recorrido de navegador (Martín pidió no hacer pruebas en esta tanda).
+
+## Lista de deseos · 15/12/2026
+
+**Qué se cambió.** La Lista de deseos deja de ser solo un estado vacío. Se añade un deseo con su botón (no con el escáner): enlace, producto, tienda (propuesta a partir del enlace y editable), precio, tu precio y una captura opcional. Se guarda en el dispositivo como los tickets. La ficha muestra la captura, los precios y cuánto falta para tu precio, y abre el enlace en la tienda. Todos los deseos están «Sin vigilancia»: vigilar el precio necesita servidor y no existe. Solo se aceptan enlaces http y https. El menú ⋯ del ticket pasa a ser un componente compartido (`OptionsMenu`) con su hoja propia.
+
+**Archivos.** Nuevos: `src/features/deseos/` (`DeseosProvider.jsx`, `DeseosContext.js`, `wishValues.js`, `DeseoForm.jsx`, `WishRow.jsx`, `WishThumb.jsx`, `DeseoPage.jsx`, `NuevoDeseoPage.jsx`, `EditarDeseoPage.jsx`), `src/components/OptionsMenu.jsx`, `src/styles/components/options-menu.css`, `src/styles/pages/deseos.css`. Cambiados: `DeseosPage.jsx`, `TicketPage.jsx`, `App.jsx`, `Biblioteca.jsx`, `navigation.js`, `texts.js`, `ticket.css`, `ticket-form.css`, `index.css`, `README.md`, `docs/CSS.md`. Eliminado: `TicketMenu.jsx`.
+
+**Cómo se verificó.** Lint, `check:structure` y build en verde. Sin recorrido de navegador (Martín pidió no hacer pruebas en esta tanda).

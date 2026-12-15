@@ -22,11 +22,13 @@ La app es móvil: en pantallas de más de **760 px** se muestra en una columna c
 | Selector segmentado | [segmented.css](../src/styles/components/segmented.css) |
 | Filtros en chips | [chip-row.css](../src/styles/components/chip-row.css) |
 | Mensaje de listas vacías | [empty-state.css](../src/styles/components/empty-state.css) |
+| Menú ⋯ de Ticket y Deseo | [options-menu.css](../src/styles/components/options-menu.css) |
 | Biblioteca (tarjetas de Resguardos y Lista de deseos) | [biblioteca.css](../src/styles/pages/biblioteca.css) |
 | Lista de Resguardos y miniatura del documento | [resguardos.css](../src/styles/pages/resguardos.css) |
-| Ticket: plazos, papel, documento, menú ⋯ | [ticket.css](../src/styles/pages/ticket.css) |
-| Revisar y guardar, Editar ticket | [ticket-form.css](../src/styles/pages/ticket-form.css) |
+| Ticket: plazos, papel, documento | [ticket.css](../src/styles/pages/ticket.css) |
+| Revisar y guardar, Editar ticket, formulario de deseo | [ticket-form.css](../src/styles/pages/ticket-form.css) |
 | Enseñar en caja | [caja.css](../src/styles/pages/caja.css) |
+| Lista de deseos, ficha de un deseo, captura del formulario | [deseos.css](../src/styles/pages/deseos.css) |
 | Escáner (cámara) | [escaner.css](../src/styles/pages/escaner.css) |
 | Perfil | [perfil.css](../src/styles/pages/perfil.css) |
 
@@ -110,6 +112,8 @@ Qué tono lleva cada estado se decide en `src/config/states.js` (`tone`). Con `p
 | `chip-row.css` | `--chip-size`, `--chip-padding`, `--chip-gap` | `14px`, `14px`, `8px` | Texto, relleno y separación de los filtros |
 | `empty-state.css` | `--empty-padding` | `24px 20px` | Relleno del mensaje |
 | | `--empty-title-size`, `--empty-text-size` | `16px`, `14px` | Mensaje y detalle |
+| `options-menu.css` | `--options-menu-width`, `--options-menu-offset` | `220px`, `4px` | Ancho del menú ⋯ y distancia al botón |
+| | `--options-menu-text-size` | `15px` | Texto de las opciones del menú |
 | `biblioteca.css` | `--shelf-gap`, `--shelf-padding` | `14px`, `20px` | Separación y relleno de las tarjetas |
 | | `--shelf-min-height` | `168px` | Alto mínimo de cada tarjeta |
 | | `--shelf-title-size`, `--shelf-text-size`, `--shelf-count-size` | `26px`, `14px`, `13px` | Título, descripción y contador |
@@ -126,12 +130,17 @@ Qué tono lleva cada estado se decide en `src/config/states.js` (`tone`). Con `p
 | | `--receipt-padding`, `--receipt-store-size` | `18px`, `22px` | Relleno del papel y nombre de la tienda |
 | | `--receipt-tooth` | `10px` | Tamaño de los dientes del borde del papel |
 | | `--receipt-shadow` | `0 2px 8px var(--shadow)` | Sombra del papel |
-| | `--ticket-menu-width`, `--ticket-menu-offset` | `220px`, `4px` | Ancho del menú ⋯ y distancia al botón |
-| | `--ticket-menu-text-size` | `15px` | Texto de las opciones del menú |
 | `ticket-form.css` | `--form-gap`, `--form-item-padding` | `14px`, `12px` | Separación entre secciones y relleno de cada artículo o plazo |
 | | `--form-hint-size`, `--form-error-size` | `13px`, `14px` | Ayudas y errores |
 | `caja.css` | `--caja-bg`, `--caja-ink`, `--caja-muted` | `#ffffff`, `#2a2528`, `#665e62` | Colores fijos: siempre blanco para el lector de la caja |
 | | `--caja-padding`, `--caja-title-size`, `--caja-note-size` | `16px`, `18px`, `13px` | Relleno, título y nota |
+| `deseos.css` | `--deseos-gap` | `12px` | Separación entre resumen y lista |
+| | `--wish-row-padding`, `--wish-row-min-height` | `12px`, `72px` | Relleno y alto mínimo de cada fila |
+| | `--wish-row-name-size`, `--wish-row-text-size` | `16px`, `13px` | Producto y texto secundario de la fila |
+| | `--wish-gap` | `14px` | Separación entre bloques de la ficha |
+| | `--wish-name-size`, `--wish-text-size`, `--wish-price-size` | `22px`, `14px`, `18px` | Nombre, texto y precios de la ficha |
+| | `--wish-capture-max-height` | `320px` | Alto máximo de la captura en la ficha |
+| | `--wish-form-capture-height` | `160px` | Alto de la captura en el formulario |
 | `escaner.css` | `--escaner-bg`, `--escaner-ink`, `--escaner-muted`, `--escaner-control-bg` | `#141113`, `#efebec`, `#d9cfd4`, `#2a2427` | Colores fijos: el escáner siempre es oscuro |
 | | `--escaner-corner`, `--escaner-beam` | `#e2a3cf`, `#ff6fb2` | Esquinas del encuadre y haz |
 | | `--escaner-corner-size`, `--escaner-corner-width`, `--escaner-corner-radius` | `52px`, `6px`, `20px` | Tamaño, grosor y curva de las esquinas |

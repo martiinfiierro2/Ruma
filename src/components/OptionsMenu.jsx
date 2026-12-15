@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import Icon from "../../components/Icon";
-import { texts } from "../../config/texts";
+import Icon from "./Icon";
 
-// Menú ⋯ del ticket: editar datos y eliminar. El PDF original no se edita.
+// Menú ⋯ de una ficha (ticket o deseo). `items`: [{ id, label, icon, onSelect, danger }].
 // Se cierra con Escape (devolviendo el foco al botón) o al pulsar fuera.
-export default function TicketMenu({ onEdit, onRemove }) {
+export default function OptionsMenu({ label, items }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
@@ -27,15 +26,13 @@ export default function TicketMenu({ onEdit, onRemove }) {
     };
   }, [open]);
 
-  const t = texts.ticket;
-
   return (
-    <div className="ticket-menu" ref={rootRef}>
+    <div className="options-menu" ref={rootRef}>
       <button
         ref={buttonRef}
         type="button"
         className="icon-button"
-        aria-label={t.options}
+        aria-label={label}
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen(value => !value)}
@@ -43,15 +40,21 @@ export default function TicketMenu({ onEdit, onRemove }) {
         <Icon name="more" />
       </button>
       {open && (
-        <div className="ticket-menu-list">
-          <button type="button" className="ticket-menu-item" onClick={onEdit}>
-            <Icon name="edit" size={20} />
-            {t.edit}
-          </button>
-          <button type="button" className="ticket-menu-item is-danger" onClick={onRemove}>
-            <Icon name="trash" size={20} />
-            {t.remove}
-          </button>
+        <div className="options-menu-list">
+          {items.map(item => (
+            <button
+              key={item.id}
+              type="button"
+              className={`options-menu-item${item.danger ? " is-danger" : ""}`}
+              onClick={() => {
+                setOpen(false);
+                item.onSelect();
+              }}
+            >
+              <Icon name={item.icon} size={20} />
+              {item.label}
+            </button>
+          ))}
         </div>
       )}
     </div>

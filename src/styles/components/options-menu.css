@@ -1,0 +1,67 @@
+/*
+ * MENÚ DE OPCIONES
+ * Menú ⋯ de la barra superior en Ticket y Deseo (editar, eliminar).
+ * Parámetros al principio de .options-menu.
+ */
+
+.options-menu {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --options-menu-width: 220px;
+  --options-menu-offset: 4px;
+  --options-menu-text-size: 15px;
+
+  position: relative;
+}
+
+.options-menu-list {
+  position: absolute;
+  top: calc(100% + var(--options-menu-offset));
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: var(--options-menu-width);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: 0 10px 30px var(--shadow);
+  transform-origin: top right;
+  animation: options-menu-in var(--t-menu) var(--ease-out);
+}
+
+.options-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  font-size: var(--options-menu-text-size);
+  text-align: left;
+}
+
+.options-menu-item.is-danger {
+  color: var(--danger);
+}
+
+@keyframes options-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .options-menu-item:hover {
+    background: var(--soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .options-menu-list {
+    animation: none;
+  }
+}

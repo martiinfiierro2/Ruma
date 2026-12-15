@@ -4,8 +4,8 @@ import TopBar from "../../components/TopBar";
 import EmptyState from "../../components/EmptyState";
 import StateTag from "../../components/StateTag";
 import Icon from "../../components/Icon";
+import OptionsMenu from "../../components/OptionsMenu";
 import DocumentThumb from "./DocumentThumb";
-import TicketMenu from "./TicketMenu";
 import { useTickets } from "./TicketsContext";
 import { describeDeadlines, ticketStatus } from "./deadlines";
 import { formatDate, formatMoney } from "./format";
@@ -57,7 +57,15 @@ export default function TicketPage() {
       <TopBar
         title={ticket.store}
         back={routes.resguardos}
-        actions={<TicketMenu onEdit={() => navigate(routes.editarTicket(ticket.id))} onRemove={remove} />}
+        actions={
+          <OptionsMenu
+            label={t.options}
+            items={[
+              { id: "edit", label: t.edit, icon: "edit", onSelect: () => navigate(routes.editarTicket(ticket.id)) },
+              { id: "remove", label: t.remove, icon: "trash", onSelect: remove, danger: true },
+            ]}
+          />
+        }
       />
 
       <div className="ticket">

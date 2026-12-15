@@ -8,11 +8,11 @@ Alcance, funciones, modelo de datos y fases: **[PRODUCT.md](./PRODUCT.md)**.
 
 **App móvil** en React 19 + Vite 8 + react-router-dom 7. En escritorio se muestra en una columna centrada; la versión de escritorio propia está diseñada pero sin programar.
 
-Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
+Funciona: Biblioteca (Resguardos y Lista de deseos), lista de Resguardos con buscador y filtros, escáner (cámara, galería o PDF), Revisar y guardar con varios plazos y su origen, detalle del ticket con estado calculado, Descargar / Enviar el documento original, Editar y Eliminar desde el menú ⋯, Enseñar en caja (pantalla encendida con Wake Lock), Lista de deseos (añadir con enlace, precio, tu precio y captura; ver, editar y eliminar), Avisos, y Perfil con tema Sistema / Claro / Oscuro.
 
 **Se guarda en el dispositivo**: tickets (con su documento original) y deseos quedan en el navegador (IndexedDB) y sobreviven a recargar. No se sincronizan entre dispositivos: no hay cuentas, backend, notificaciones, OCR ni vigilancia de precios. No se inventan datos de ejemplo.
 
-Pendiente de diseño o de decisión: añadir y ver un deseo, recorte del código de barras de la foto, generar un PDF a partir de la foto (necesita una dependencia), OCR, favicon definitivo (`public/favicon.svg` sigue siendo provisional) y la actualización de `PRODUCT.md` con las decisiones de interfaz.
+Pendiente de diseño o de decisión: recorte del código de barras de la foto, generar un PDF a partir de la foto (necesita una dependencia), OCR, favicon definitivo (`public/favicon.svg` sigue siendo provisional) y la actualización de `PRODUCT.md` con las decisiones de interfaz.
 
 ## Arrancar
 
@@ -58,7 +58,11 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Pantallas de Resguardos, Ticket, Editar, Caja | `src/features/resguardos/*Page.jsx` |
 | Cámara y validación de archivos | `src/features/escaner/useCamera.js`, `documents.js` |
 | Escáner y Revisar y guardar | `src/features/escaner/EscanerPage.jsx`, `RevisarPage.jsx` |
-| Lista de deseos | `src/features/deseos/DeseosPage.jsx` |
+| Deseos guardados (añadir, editar, eliminar) | `src/features/deseos/DeseosProvider.jsx` |
+| Enlace válido, tienda sacada del enlace, captura | `src/features/deseos/wishValues.js` |
+| Formulario de deseo | `src/features/deseos/DeseoForm.jsx` |
+| Pantallas de Lista de deseos, Deseo, Nuevo, Editar | `src/features/deseos/*Page.jsx` |
+| Menú ⋯ de Ticket y Deseo | `src/components/OptionsMenu.jsx` |
 | Biblioteca, Avisos, Perfil, pantalla inexistente | `src/pages/` |
 | Tema elegido en Perfil | `src/app/useTheme.js` |
 | Estructura y rutas | `src/app/App.jsx` |
@@ -78,7 +82,7 @@ src/
   features/
     resguardos/          Tickets guardados en el dispositivo, plazos y estado, lista, ticket, formulario, editar, caja
     escaner/             Cámara, validación de archivos, escáner y Revisar y guardar
-    deseos/              Lista de deseos
+    deseos/              Deseos guardados en el dispositivo, lista, ficha, formulario, nuevo y editar
   config/                navigation.js, states.js, texts.js: rutas, reglas del dominio y textos, comentados
   assets/
     brand/               Logo claro y oscuro
