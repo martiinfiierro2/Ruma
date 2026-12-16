@@ -116,6 +116,17 @@ function conAgrupador(url) {
 }
 
 // Migra, da permisos a ruma_app y escribe en el archivo de entorno lo que falte. Las claves nunca salen por pantalla.
+// Rellena la línea vacía que trae la plantilla (.env.example); si no existe, la añade al final.
+function escribirVariables(archivoEnv, valores) {
+  const lineas = fs.readFileSync(archivoEnv, "utf8").split(/\r?\n/);
+  for (const [nombre, valor] of Object.entries(valores)) {
+    const vacia = lineas.findIndex(linea => linea.trim() === nombre + "=");
+    if (vacia >= 0) lineas[vacia] = `${nombre}=${valor}`;
+    else lineas.splice(lineas.at(-1) === "" ? -1 : lineas.length, 0, `${nombre}=${valor}`);
+  }
+  fs.writeFileSync(archivoEnv, lineas.join("\n"));
+}
+
 async function prepararBase(archivoEnv) {
   const env = leerEnv(archivoEnv);
   const url = direccion(env.DIRECT_URL);
@@ -125,10 +136,10 @@ async function prepararBase(archivoEnv) {
     await enTransaccion(cliente, () => darPermisos(cliente, USUARIO_APP, clave));
     await mostrarRecuentos(cliente);
   });
-  const nuevas = [];
-  if (clave) nuevas.push("DATABASE_URL=" + conAgrupador(conUsuario(url, USUARIO_APP, clave)).href);
-  if (!env.JWT_SECRETA) nuevas.push("JWT_SECRETA=" + randomBytes(48).toString("base64url"));
-  if (nuevas.length) fs.appendFileSync(archivoEnv, "\n" + nuevas.join("\n") + "\n");
+  const nuevas = {};
+  if (clave) nuevas.DATABASE_URL = conAgrupador(conUsuario(url, USUARIO_APP, clave)).href;
+  if (!env.JWT_SECRETA) nuevas.JWT_SECRETA = randomBytes(48).toString("base64url");
+  escribirVariables(archivoEnv, nuevas);
 
   const { DATABASE_URL } = leerEnv(archivoEnv);
   await conectado(new URL(DATABASE_URL), async cliente => {
@@ -157,8 +168,8 @@ async function sembrar(cliente, claveDemo) {
     const pwd = await bcrypt.hash(claveDemo, 10);
     for (const cuenta of cuentas) {
       await cliente.query(
-        `INSERT INTO usuarios (nombre, email, pwd, demo) SELECT $1, $2, $3, TRUE
-         WHERE NOT EXISTS (SELECT 1 FROM usuarios WHERE LOWER(email) = LOWER($2))`,
+        `INSERT INTO usuarios (nombre, email, pwd, demo) SELECT $1::text, $2::text, $3::text, TRUE
+         WHERE NOT EXISTS (SELECT 1 FROM usuarios WHERE LOWER(email) = LOWER($2::text))`,
         [cuenta.nombre, cuenta.email, pwd],
       );
     }
@@ -190,7 +201,7 @@ async function probar() {
       JWT_SECRETA: randomBytes(48).toString("base64url"),
       RUMA_CLAVE_DEMO: claveDemo,
     };
-    const resultado = spawnSync(process.execPath, ["--test", "backend/pruebas/"], { cwd: raiz, stdio: "inherit", env });
+    const resultado = spawnSync(process.execPath, ["--test", "backend/pruebas/*.test.js"], { cwd: raiz, stdio: "inherit", env });
     process.exitCode = resultado.status ?? 1;
   } finally {
     await administrar(borrarBase);

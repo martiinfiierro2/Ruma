@@ -20,9 +20,10 @@ Requisitos: Node.js 22.12 o posterior, npm y un `backend/.env.local` copiado de 
 
 ```powershell
 npm ci
-npm run start:api   # API en 127.0.0.1:3046
-npm start           # web; pasa /api a la API
+npm start           # API (127.0.0.1:3046) y web juntas; Ctrl+C cierra las dos
 ```
+
+Para arrancar solo una parte: `npm run start:api` o `npm run start:web`.
 
 Abrir **http://127.0.0.1:5176**. El puerto es fijo y distinto de Portafolio (5174) y Proyecta (5175).
 
@@ -60,6 +61,7 @@ Guía de estilos y variables: **[docs/CSS.md](./docs/CSS.md)**.
 | Sesión de la app (entrar, crear cuenta, salir, borrar) | `src/features/cuenta/CuentaProvider.jsx`; pantalla en `AccesoPage.jsx` |
 | Aviso de cambio no guardado y error de carga | `src/components/SyncError.jsx`, `LoadError.jsx` |
 | API, base de datos, límites, permisos y datos de demostración | ver la tabla de `docs/BACKEND.md` |
+| Qué arranca `npm start` | `scripts/arrancar.mjs` |
 | Cabeceras, CSP y ramas que despliegan en Vercel | `vercel.json` |
 | Descargar y enviar el documento | `src/features/resguardos/documentFile.js` |
 | Formulario de ticket y sus valores iniciales | `src/features/resguardos/TicketForm.jsx`, `ticketValues.js` |
@@ -116,7 +118,7 @@ backend/
   pruebas/               Pruebas de la API (node:test)
 api/index.js             Función de Vercel que sirve la API
 database/                migraciones/, semilla.sql y cuentas-demo.json
-scripts/                 Auditoría de estructura, base-datos.mjs y generar-semilla.mjs
+scripts/                 Auditoría de estructura, arrancar.mjs (npm start), base-datos.mjs y generar-semilla.mjs
 docs/                    CSS.md, BACKEND.md y registro de cambios (CAMBIOS.md)
 ```
 

@@ -6,11 +6,11 @@ Cartera digital de tickets, regalos, devoluciones y lista de deseos. React 19 + 
 
 ```powershell
 npm ci
-npm start                 # http://127.0.0.1:5176 (puerto fijo)
+npm start                 # API + web: http://127.0.0.1:5176 (puerto fijo)
 npm run lint
 npm run check:structure   # carpetas permitidas, imports rotos y archivos sin usar
 npm run build
-npm run start:api         # API local (127.0.0.1:3046)
+npm run start:api | start:web   # solo una parte (API en 127.0.0.1:3046)
 npm run check:api         # pruebas en una base temporal
 npm run db:migrar | db:semilla | db:produccion   # escriben en Neon: pedir confirmación
 ```

@@ -53,7 +53,8 @@ Toda ruta salvo registro, acceso y salir exige sesión. Cada consulta filtra por
 ## Comandos
 
 ```powershell
-npm run start:api           # API local con recarga (necesita backend/.env.local)
+npm start                   # API y web juntas (scripts/arrancar.mjs; necesita backend/.env.local)
+npm run start:api           # solo la API, con recarga
 npm run check:api           # pruebas en una base temporal que se crea y se borra
 npm run db:migrar           # migraciones + usuario ruma_app en la base de DIRECT_URL: pedir confirmación
 npm run db:semilla          # datos de demostración (se niega si la base es la de producción)

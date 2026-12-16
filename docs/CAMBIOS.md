@@ -22,7 +22,10 @@
 - `npm run lint`, `npm run check:structure` y `npm run build` en verde.
 - Los 68 PDF de la semilla validados (tablas xref y longitudes) y uno abierto a mano.
 - API sin base: sin sesión 401, ruta desconocida 404, otro origen 403, JSON roto 400.
-- Pendiente: `npm run check:api` y recorrido en navegador contra la rama `dev` de Neon (fase 2).
+- 16/12/2026: `npm run check:api` en Neon (base temporal, ya borrada): 11 de 11 pruebas. Migración y semilla cargadas en la rama `dev`; acceso como Lucía, sus 42 tickets y un PDF a través de la web.
+- `npm start` arranca API y web juntas (`scripts/arrancar.mjs`), comprobado en local.
+- Arreglos al probar: parámetros con tipo en la semilla de cuentas, lanzador de pruebas para Node 24 y `db:migrar` rellena las líneas vacías de `.env.local` en vez de añadir otras.
+- Pendiente: recorrido completo en navegador y preparar producción (rama `main` de Neon y variables de Vercel).
 
 ## 11/12/2026 · App móvil
 
